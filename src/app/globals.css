@@ -5,11 +5,13 @@
 
 @theme{
   --font-poppins: 'Poppins', sans-serif;
-  --color-dark-green: #1A4D2E;
-  --color-light-green: #4F6F52;
+  --color-dark-green: #2F5249;
+  --color-light-green: #78C841;
   --color-cream: #E8DFCA;
   --color-light-cream: #F5EFE6;
   --color-dark-blue-color: #070F2B;
+  --color-orange: #FB9E3A;
+  --color-light-orange: #FCB454;
 }
 
 @theme inline {
@@ -125,5 +127,8 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  .hoverEffect{
+    @apply transition-all duration-300 ease-in-out;
   }
 }

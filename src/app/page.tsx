@@ -1,6 +1,5 @@
 import React from 'react'
 import { Button } from '@/components/ui/button'
-
 const Home = () => {
   return (
     <div className='p-10 bg-light-cream'>
