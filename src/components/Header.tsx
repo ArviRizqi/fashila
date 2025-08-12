@@ -7,8 +7,12 @@ import CartIcon from "./CartIcon";
 import FavoriteButton from "./FavoriteButton";
 import SignIn from "./SignIn";
 import MobileMenu from "./MobileMenu";
+import { ClerkLoaded, SignedIn, UserButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
 
-function Header() {
+const Header = async () => {
+  const user = await currentUser();
+  console.log("Current User:", user);
   return (
     <header className="bg-white border-b border-gray-800/20 px-5">
       <Container className="flex justify-between items-center py-5 ">
@@ -21,7 +25,12 @@ function Header() {
           <SearchBar />
           <CartIcon />
           <FavoriteButton />
-          <SignIn />
+          <ClerkLoaded>
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+          </ClerkLoaded>
+          {!user && <SignIn />}
         </div>
       </Container>
     </header>

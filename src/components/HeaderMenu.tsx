@@ -7,7 +7,7 @@ import React from "react";
 const HeaderMenu = () => {
   const pathname = usePathname();
   return (
-    <div className="hidden md:inline-flex w-1/3 items-center gap-7 text-dark-green capitalize font-semibold text-sm">
+    <div className="hidden md:inline-flex w-1/3 items-center gap-7 text-dark-green capitalize font-semibold text-md">
       {headerData?.map((item) => (
         <Link
           key={item?.title}
