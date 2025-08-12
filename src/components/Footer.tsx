@@ -56,6 +56,16 @@ const Footer = () => {
               </form>
             </div>
           </div>
+          <div className="py-6 border-t text-center text-sm text-gray-600">
+            <p>
+              © {new Date().getFullYear()} {""}
+              <span className='text-dark-green font-black tracking-wider uppercase hover:text-light-green hoverEffet group'>
+                Fashi
+                <span className='text-light-green group-hover:text-dark-green hoverEffect'>la.</span>
+              </span>
+              .All rights reserved.
+            </p>
+          </div>
         </Container>
     </footer>
     

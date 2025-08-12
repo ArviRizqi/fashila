@@ -1,10 +1,11 @@
+import Container from '@/components/Container'
 import React from 'react'
 
 const ShopPage = () => {
   return (
-    <div>
+    <Container>
       ShopPage
-    </div>
+    </Container>
   )
 }
 
