@@ -12,7 +12,7 @@ import { currentUser } from "@clerk/nextjs/server";
 
 const Header = async () => {
   const user = await currentUser();
-  console.log("Current User:", user);
+  
   return (
     <header className="bg-white border-b border-gray-800/20 px-5">
       <Container className="flex justify-between items-center py-5 ">

@@ -23,9 +23,9 @@ export default function RootLayout({
       <html lang="en">
       <body className="font-poppins antialiased"
       >
-        <div className="flex flex-col">
+        <div className="flex flex-col min-h-screen">
           <Header />
-          <main className="flex-1 min-h-screen">
+          <main className="">
             {children}
           </main>
           <Footer />

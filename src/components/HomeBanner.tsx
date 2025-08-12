@@ -12,7 +12,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Title } from "./text";
+import { Title } from "./ui/text";
 import Link from "next/link";
 
 type BannerImage = { src: string; alt?: string; text?:string; priority?: boolean };
@@ -73,8 +73,8 @@ export function HomeBanner({ images = BannerImages }: { images?: BannerImage[] }
         <CarouselContent>
           {images.map((img, index) => (
             <CarouselItem key={index}>
-              <Card className="border-0 shadow-none bg-transparent">
-                <CardContent className="relative h-[450px] max-h-[500px] p-0 overflow-hidden rounded-2xl">
+              <Card className="border-0 h-[300px] mx-4 md:h-[380px] md:mx-0 shadow-none bg-light-cream p-0 mt-4">
+                <CardContent className="relative h-full max-h-[500px] p-0 overflow-hidden rounded-2xl">
                   <Image
                     src={img.src}
                     alt={img.alt ?? `Slide ${index + 1}`}
@@ -83,12 +83,12 @@ export function HomeBanner({ images = BannerImages }: { images?: BannerImage[] }
                     priority={img.priority ?? index === 0}
                     className="object-cover"
                   />
-                  <div className="absolute top-[35%] left-1/10 w-[350px] h-[100px]">
+                  <div className="absolute top-[35%] left-1/10 w-48 md:w-[350px] h-[100px] space-y-5">
                     <Title className=" text-black  md:text-4xl items-center">
                         {img?.text}
                     </Title>
                     <Link href={"/shop"} className="">
-                        <Button variant="default" className="w-30 h-10 mt-3">
+                        <Button variant="default" className="w-30 h-10 bg-dark-green text-white hover:bg-dark-green/90 hoverEffect">
                         Shop Now
                         </Button>
                     </Link>

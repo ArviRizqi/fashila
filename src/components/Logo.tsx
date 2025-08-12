@@ -12,12 +12,9 @@ const Logo = ({
   return (
     <Link
       href={"/"}
-      className={cn(
-        "text-2xl font-black text-dark-green uppercase tracking-wider hover:text-light-green hoverEffect group",
-        className
-      )}
+      className="inline-flex"
     >
-      <h2>
+      <h2 className={cn("text-2xl font-black text-dark-green uppercase tracking-wider hover:text-light-green hoverEffect group", className)}>
         Fashi
         <span
           className={cn(
