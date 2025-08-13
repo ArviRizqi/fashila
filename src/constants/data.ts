@@ -1,10 +1,10 @@
 export const headerData = [
-    {title: 'Home', href: '/'},
-    {title: 'Shop', href: '/shop'},
-    {title: 'Blog', href: '/blog'},
-    // {title: 'Contact', href: '/contact'},
-    {title: 'Hot Deal', href: '/deal'},
-]
+  { title: "Home", href: "/" },
+  { title: "Shop", href: "/shop" },
+  { title: "Blog", href: "/blog" },
+  // {title: 'Contact', href: '/contact'},
+  { title: "Hot Deal", href: "/deal" },
+];
 export const quickLinksData = [
   { title: "About us", href: "/about" },
   { title: "Contact us", href: "/contact" },
@@ -14,17 +14,27 @@ export const quickLinksData = [
   { title: "Help", href: "/help" },
 ];
 export const categoriesData = [
-  { title: "Mobiles", href: "mobiles" },
-  { title: "Appliances", href: "appliances" },
-  { title: "Smartphones", href: "smartphones" },
-  { title: "Air Conditioners", href: "air-conditioners" },
-  { title: "Washing Machine", href: "washing-machine" },
-  { title: "Kitchen Appliances", href: "kitchen-appliances" },
-  { title: "gadget accessories", href: "gadget-accessories" },
+  { title: "Accessories", href: "accessories" },
+  { title: "Analog Watch", href: "analog-watch" },
+  { title: "Bomber Jacket", href: "bomber-jacket" },
+  { title: "High Heels", href: "high-heels" },
+  { title: "Loafers Shoes", href: "loafers-shoes" },
+  { title: "Jewelry", href: "jewelry" },
+  { title: "Long Pants", href: "long-pants" },
+  { title: "Long Sleeve Shirt", href: "long-sleeve-shirt" },
+  { title: "Peacoat Jacket", href: "peacoat-jacket" },
+  { title: "Shirt", href: "shirt" },
+  { title: "Skirt", href: "skirt" },
+  { title: "Smartwatches", href: "smartwatches" },
+  { title: "Sport Shoes", href: "sport-shoes" },
+  { title: "Sweeter and Hoodie", href: "sweeter-and-hoodie" },
 ];
 export const productType = [
-  { title: "Gadget", value: "gadget" },
-  { title: "Appliances", value: "appliances" },
-  { title: "Refrigerators", value: "refrigerators" },
+  { title: "Woman Clothes", value: "woman-clothes" },
+  { title: "Woman Shoes", value: "woman-shoes" },
+  { title: "Man Clothes", value: "man-clothes" },
+  { title: "Man Shoes", value: "man-shoes" },
+  { title: "Accessories", value: "accessories" },
+  { title: "Jewellery", value: "jewellery" },
   { title: "Others", value: "others" },
 ];

@@ -83,11 +83,9 @@ export const productType = defineType({
       type: "string",
       options: {
         list: [
-          { title: "Woman Upper Clothes", value: "woman-upper-clothes" },
-          { title: "Woman Bottom Clothes", value: "woman-bottom-clothes" },
+          { title: "Woman Clothes", value: "woman-clothes" },
           { title: "Woman Shoes", value: "woman-shoes" },
-          { title: "Man Upper Clothes", value: "man-upper-clothes" },
-          { title: "Man Bottom Clothes", value: "man-bottom-clothes" },
+          { title: "Man Clothes", value: "man-clothes" },
           { title: "Man Shoes", value: "man-shoes" },
           { title: "Accessories", value: "accessories" },
           { title: "Jewellery", value: "jewellery" },
