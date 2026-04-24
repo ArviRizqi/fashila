@@ -28,7 +28,7 @@ const ProductGrid = () => {
             setLoading(true)
             try {
                 const response = await client.fetch(query, params)
-                console.log(response)
+                setProducts(response)
             } catch (error) {
                 console.log(error)
             }finally{
