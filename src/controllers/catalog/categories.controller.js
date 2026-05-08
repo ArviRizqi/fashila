@@ -1,4 +1,4 @@
-import {Category} from '../../models/catalog/categories.model';
+import {Category} from '../../models/catalog/categories.model.js';
 
 
 // Controller function to create a new category

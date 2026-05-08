@@ -21,4 +21,4 @@ const productImageSchema = new Schema({
     },
 });
 
-export const ProductImage = mongoose.model("ProductImage", productImageSchema);
+export const productImage = mongoose.model("ProductImage", productImageSchema);

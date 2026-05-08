@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { User } from "../models/user.model";
+import { User } from "../../models/identity/user.model.js";
 import jwt from "jsonwebtoken";
 
 

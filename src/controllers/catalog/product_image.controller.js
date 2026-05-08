@@ -1,6 +1,6 @@
 import {productImage} from "../../models/catalog/product_image.model.js";
 
-export const ceateProductImage = async (req, res) => {
+export const createProductImage = async (req, res) => {
     try {
         const {product_id, url, sort_order, is_primary} = req.body;
         if(!product_id || !url || sort_order === undefined) {
@@ -21,7 +21,7 @@ export const ceateProductImage = async (req, res) => {
     }
 }
 
-export const productImageById = async (req, res) => {
+export const getProductImageById = async (req, res) => {
     try {
         const productImage = await productImage.findById(req.params.id);
         if(!productImage) {
@@ -48,9 +48,9 @@ export const updateProductImage = async (req, res) => {
     }catch (error) {
         res.status(500).json({message: error.message});
     }
-};a
+};
 
-const deleteProductImage = async (req, res) => {
+export const deleteProductImage = async (req, res) => {
     try {
         const productImage = await productImage.findById(req.params.id);
         if(!productImage) {

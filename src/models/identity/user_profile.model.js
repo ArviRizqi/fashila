@@ -1,5 +1,5 @@
-import mogoose from "mongoose";
-const { Schema } = mogoose;
+import mongoose from "mongoose";
+const { Schema } = mongoose;
 
 const userProfileSchema = new Schema({
     user_id: {

@@ -1,9 +1,9 @@
-import {Shipement} from "../../models/transaction/shipments.model.js";
+import {Shipment} from "../../models/transaction/shipments.model.js";
 
 export const createShipment = async (req, res) => {
     try {
         const {order_id, shipment_number, carrier, tracking_number} = req.body;
-        const shipment = new Shipement({order_id, shipment_number, carrier, tracking_number});
+        const shipment = new Shipment({order_id, shipment_number, carrier, tracking_number});
         await shipment.save();
         res.status(201).json(shipment);
     } catch (error) {
@@ -14,7 +14,7 @@ export const createShipment = async (req, res) => {
 export const getShipment = async (req, res) => {
     try {
         const {id} = req.params;
-        const shipment = await Shipement.findById(id).populate("order_id");
+        const shipment = await Shipment.findById(id).populate("order_id");
         if (!shipment) {
             return res.status(404).json({error: "Shipment not found"});
         }
@@ -28,7 +28,7 @@ export const updateShipment = async (req, res) => {
     try {
         const {id} = req.params;
         const {status} = req.body;
-        const shipment = await Shipement
+        const shipment = await Shipment
             .findByIdAndUpdate(id, {status}, {new: true})
             .populate("order_id");
         if (!shipment) {
@@ -43,7 +43,7 @@ export const updateShipment = async (req, res) => {
 export const deleteShipment = async (req, res) => {
     try {
         const {id} = req.params;
-        const shipment = await Shipement.findByIdAndDelete(id);
+        const shipment = await Shipment.findByIdAndDelete(id);
         if (!shipment) {
             return res.status(404).json({error: "Shipment not found"});
         }
@@ -56,7 +56,7 @@ export const deleteShipment = async (req, res) => {
 export const getShipmentsByOrder = async (req, res) => {
     try {
         const {order_id} = req.params;
-        const shipments = await Shipement.find({order_id}).populate("order_id");
+        const shipments = await Shipment.find({order_id}).populate("order_id");
         res.json(shipments);
     } catch (error) {
         res.status(400).json({error: error.message});

@@ -1,4 +1,4 @@
-import {Seller} from '../../models/identity/seller.model.js';
+import {Seller} from '../../models/identity/sellers.model.js';
 
 export const createSeller = async (req, res) => {
     try {

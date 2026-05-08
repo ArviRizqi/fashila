@@ -1,4 +1,4 @@
-import {Reviws} from '../../models/engagement/reviews.model.js';
+import {Review} from '../../models/engagement/reviews.model.js';
 
 export const createReview = async (req, res) => {
     try {

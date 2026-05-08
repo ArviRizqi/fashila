@@ -1,4 +1,4 @@
-import {Promotion} from "../../models/engangement/promotions.model.js";
+import {Promotion} from "../../models/engagement/promotions.model.js";
 
 export const createPromotion = async (req, res) => {
     try {        

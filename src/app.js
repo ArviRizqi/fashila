@@ -1,13 +1,18 @@
 import express from "express";
-import { DB_NAME } from "./config/constant.js";
+import allRoutes from "./routes/index.js";
 
-const app = express(); //create express app
+const app = express();
 
-import userRoutes from "./routes/user.route.js";
+// ── Global Middleware ─────────────────────────────────────
+app.use(express.json());            // parse JSON body
+app.use(express.urlencoded({ extended: true })); // parse form body
 
-app.use(express.json()); //middleware to parse JSON request bodies
+// ── API Routes ────────────────────────────────────────────
+app.use("/api/v1", allRoutes);
 
-app.use("/api/v1/users", userRoutes); //use user routes
-// app.use("/api/v1/posts", postRoutes); //use post routes
+// ── 404 Handler ───────────────────────────────────────────
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
 
 export default app;
