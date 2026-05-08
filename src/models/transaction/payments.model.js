@@ -24,3 +24,5 @@ const paymentSchema = new Schema({
         default: "pending",
     },
 }, {timestamps: true});
+
+export const Payment = mongoose.model("Payment", paymentSchema);

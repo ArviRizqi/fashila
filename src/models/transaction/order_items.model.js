@@ -31,3 +31,5 @@ const ordersItemsSchema = new Schema({
         default: "pending",
     },
 }, {timestamps: true});
+
+export const OrderItem = mongoose.model("OrderItem", ordersItemsSchema);
