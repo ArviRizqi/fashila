@@ -1,15 +1,13 @@
 import { notFound } from "next/navigation";
-import { stories } from "@/constants/journal";
+import { getBoutique } from "@/sanity/lib/boutique";
 import Link from "next/link";
 import Plate from "@/components/journal/Plate";
-export function generateStaticParams() {
-  return stories.map(({ slug }) => ({ slug }));
-}
 export default async function Article({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const { stories } = await getBoutique();
   const { slug } = await params;
   const index = stories.findIndex((s) => s.slug === slug);
   if (index < 0) notFound();
@@ -18,7 +16,7 @@ export default async function Article({
   return (
     <article className="reading">
       <aside>
-        <Plate index={index} priority />
+        <Plate story={story} priority />
       </aside>
       <div>
         <Link className="folio" href="/#journal">
@@ -28,8 +26,8 @@ export default async function Article({
           {story.title} <em>{story.accent}</em>
         </h1>
         <p className="lead">{story.intro}</p>
-        {story.sections.map(([title, body]) => (
-          <section key={title}>
+        {story.sections.map(({ _key, title, body }) => (
+          <section key={_key}>
             <h2>{title}</h2>
             <p>{body}</p>
           </section>
@@ -37,9 +35,11 @@ export default async function Article({
         <Link className="inklink" href={"/shop?collection=" + story.collection}>
           Explore the collection ↗
         </Link>
-        <Link className="nextRead" href={"/journal/" + next.slug}>
-          Next story · {next.title} {next.accent} →
-        </Link>
+        {stories.length > 1 && (
+          <Link className="nextRead" href={"/journal/" + next.slug}>
+            Next story · {next.title} {next.accent} →
+          </Link>
+        )}
       </div>
     </article>
   );

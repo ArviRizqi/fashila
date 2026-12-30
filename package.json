@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "next lint",
     "typegen": "npx sanity@latest schema extract && npx sanity@latest typegen generate",
-    "test": "node --conditions=react-server tests/orders.mjs"
+    "test": "node --conditions=react-server tests/orders.mjs",
+    "db:start": "node scripts/local-db.mjs",
+    "db:stop": "node scripts/local-db.mjs stop",
+    "db:migrate": "node scripts/migrate.mjs",
+    "cms:seed": "sanity exec scripts/seed.ts --with-user-token"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.30.0",
@@ -37,6 +41,7 @@
     "motion": "^12.23.12",
     "next": "^15.5.15",
     "next-sanity": "^10.0.10",
+    "postgres": "^4.4.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "sanity": "^4.3.0",

@@ -71,7 +71,7 @@ export async function placeOrder(
   const subtotal = lines.reduce((s, l) => s + l.unit * l.qty, 0);
   if (!Number.isSafeInteger(subtotal + shipping(subtotal)))
     return "Invalid total.";
-  const error = reserve(
+  const error = await reserve(
     {
       id,
       owner,
@@ -93,7 +93,7 @@ export async function updateOrder(data: FormData) {
   const { userId } = await auth();
   if (!userId || userId !== process.env.FASHILA_ADMIN_ID)
     throw Error("Unauthorized");
-  changeStatus(
+  await changeStatus(
     String(data.get("id")),
     String(data.get("from")),
     String(data.get("to")),

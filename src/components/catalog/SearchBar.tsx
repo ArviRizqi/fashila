@@ -12,11 +12,12 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { findPieces, matches, type SearchPiece } from "@/lib/search";
-import { stories } from "@/constants/journal";
+
 import { urlFor } from "@/sanity/lib/image";
 import { money, cents } from "@/lib/commerce";
 import Plate from "@/components/journal/Plate";
-export default function SearchBar() {
+import type { Boutique } from "@/constants/boutique";
+export default function SearchBar({ site }: { site: Boutique }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -42,7 +43,7 @@ export default function SearchBar() {
   }, [open, attempt]);
   const q = query.trim();
   const results = findPieces(items ?? [], q);
-  const articles = stories
+  const articles = site.stories
     .map((s, i) => ({ ...s, i }))
     .filter((s) =>
       matches([s.title, s.accent, s.category, s.intro].join(" "), q),
@@ -72,7 +73,7 @@ export default function SearchBar() {
           input.current?.focus();
         }}
       >
-        <DialogTitle className="sr-only">Search Fashila</DialogTitle>
+        <DialogTitle className="sr-only">Search {site.brand}</DialogTitle>
         <DialogDescription className="sr-only">
           Search products and journal stories. Use arrow keys to move through
           results.
@@ -140,7 +141,7 @@ export default function SearchBar() {
                       key={s.slug}
                       onClick={close}
                     >
-                      <Plate index={s.i} />
+                      <Plate story={s} />
                       <span>
                         {s.title} <em>{s.accent}</em>
                       </span>

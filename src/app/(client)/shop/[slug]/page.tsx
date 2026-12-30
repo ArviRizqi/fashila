@@ -21,7 +21,7 @@ export default async function ProductDetailsPage({
   }`;
 
   const raw = await client.fetch<Product>(query, { slug });
-  const product = raw && available([raw])[0];
+  const product = raw && (await available([raw]))[0];
 
   if (!product) {
     return (

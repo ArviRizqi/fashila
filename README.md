@@ -32,9 +32,9 @@ Di katalog, produk bisa disaring berdasarkan jenis dan diurutkan menurut harga. 
 | --- | --- |
 | Antarmuka | Next.js App Router, React, TypeScript, dan Tailwind CSS |
 | Tipografi dan gerak | Cormorant Garamond dan DM Sans, dengan animasi GSAP dan ScrollTrigger yang mengikuti preferensi pengurangan gerak |
-| Konten | Sanity Studio untuk produk dan [modul jurnal](./src/constants/journal.ts) untuk artikel |
+| Konten | Sanity Studio untuk produk, identitas butik, koleksi, sampul dan jurnal |
 | Akun dan belanja | Clerk untuk akun, Zustand untuk keranjang dan favorit yang tersimpan di browser |
-| Pesanan | Server Actions memeriksa ulang harga dan stok sebelum menyimpan pesanan di SQLite |
+| Pesanan | Server Actions memeriksa ulang harga dan stok sebelum menyimpan pesanan di PostgreSQL (SQLite jika DATABASE_URL tidak disetel) |
 
 **Status:** alur belanja mendukung pembayaran di tempat (COD). Konfirmasi pelanggan dan penagihan masih manual. Belum ada integrasi pembayaran online atau API kurir.
 
@@ -44,7 +44,7 @@ Di katalog, produk bisa disaring berdasarkan jenis dan diurutkan menurut harga. 
 | --- | --- |
 | [src/app](./src/app) | Rute pengunjung di `(client)`, API katalog di `api`, dan Sanity Studio di `studio` |
 | [src/components](./src/components) | Komponen berdasarkan fungsi: `layout`, `home`, `catalog`, `journal`, dan `cart`. Komponen dasar ada di `ui`; versi lama yang tidak digunakan halaman aktif ada di `legacy`. |
-| [src/actions](./src/actions) dan [src/lib](./src/lib) | Server Actions untuk pesanan, perhitungan harga, pencarian, dan akses SQLite |
+| [src/actions](./src/actions) dan [src/lib](./src/lib) | Server Actions untuk pesanan, perhitungan harga, pencarian, dan akses database |
 | [src/hooks](./src/hooks) dan [src/store](./src/store) | Hook React bersama dan state keranjang serta favorit |
 | [src/sanity](./src/sanity) dan [src/constants](./src/constants) | Skema dan klien Sanity, data kategori, serta artikel jurnal |
 | [src/styles](./src/styles) dan [public/images/editorial](./public/images/editorial) | CSS toko dan foto kampanye |
@@ -79,7 +79,13 @@ FASHILA_ADMIN_ID=
 
 Gunakan dataset Sanity yang dapat dibaca publik untuk katalog. Isi `FASHILA_ADMIN_ID` dengan **ID pengguna Clerk**, bukan email, jika ingin mengelola seluruh pesanan. Tanpa ID ini, tidak ada akun yang mendapat akses admin pesanan. Jangan masukkan kunci rahasia ke Git.
 
-### 3. Jalankan aplikasi
+### 3. Database dan konten
+
+Untuk PostgreSQL yang sudah ada, isi `DATABASE_URL` di `.env.local`. Untuk instance terpisah di mesin pengembangan, instal PostgreSQL 18 lalu jalankan `npm run db:start` (atur `PG_BIN` bila lokasi binari berbeda). Skrip membuat koneksi lokal pada port 55439. Jalankan `npm run db:migrate` sebelum menjalankan situs; hentikan checkout selama migrasi. Skrip membuat tabel dan menyalin pesanan SQLite tanpa menghapus sumber. Gunakan `npm run db:stop` hanya untuk instance lokal tersebut.
+
+Di Studio, buka **Boutique · Homepage & Journal**, lalu publikasikan pengaturan awal. Alternatif: `npx sanity login` lalu `npm run cms:seed`. Jika dokumen belum terbit, situs memakai konten awal lokal. Ganti foto pada masing-masing artikel dan koleksi untuk menggunakan aset Sanity.
+
+### 4. Jalankan aplikasi
 
 ```sh
 npm run dev
@@ -87,7 +93,7 @@ npm run dev
 
 Buka [beranda](http://localhost:3000), [katalog](http://localhost:3000/shop), atau [Sanity Studio](http://localhost:3000/studio). Jalankan ulang server setelah mengubah konfigurasi.
 
-### 4. Pengujian dan build
+### 5. Pengujian dan build
 
 | Perintah | Fungsi |
 | --- | --- |
@@ -101,5 +107,5 @@ Buka [beranda](http://localhost:3000), [katalog](http://localhost:3000/shop), at
 - **Produk dan stok:** di `/studio`, isi nama, slug, harga, dan stok. Harga dan diskon nominal menggunakan USD. Stok di Sanity adalah jumlah awal ditambah pengadaan berikutnya. Aplikasi sudah mengurangi jumlah barang dalam pesanan yang tidak dibatalkan. Jangan kurangi stok Sanity lagi saat barang terjual.
 - **Harga dan pengiriman:** jika harga berubah, hapus produk dari keranjang lalu tambahkan kembali. [Aturan ongkir](./src/lib/commerce.ts) saat ini memakai tarif uji $5, gratis untuk subtotal mulai $200. Konfirmasikan tarif dan area layanan sebelum membuka toko.
 - **Pesanan:** di `/orders`, admin dapat memperbarui status dari `pending` → `confirmed` → `shipped` → `delivered`. Pembatalan sebelum pengiriman mengembalikan stok. Pesanan tamu terhubung ke cookie browser selama satu tahun. Hindari perangkat bersama.
-- **Penyimpanan:** alamat dan pesanan tersimpan di `.data/orders.sqlite`, bukan di Sanity. Gunakan satu server Node dengan penyimpanan persisten. Hindari filesystem sementara pada layanan serverless. Batasi akses file dan cadangkan database secara aman.
+- **Penyimpanan:** gunakan PostgreSQL dengan DATABASE_URL di server. Tanpa URL, SQLite lokal di .data/orders.sqlite memerlukan disk persisten dan satu instance. Jangan simpan alamat pelanggan di dataset Sanity publik.
 - **Sebelum publikasi:** aktifkan HTTPS, gunakan kunci produksi Clerk, tetapkan kebijakan privasi dan retensi data, tambahkan perlindungan spam checkout, serta pantau pesanan yang menunggu konfirmasi.

@@ -3,11 +3,19 @@ import { useState } from "react";
 import type { Product } from "@sanity-types";
 import ProductCard from "@/components/catalog/ProductCard";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-export default function ProductGrid({ catalog }: { catalog: Product[] }) {
+export default function ProductGrid({
+  catalog,
+  curated,
+}: {
+  catalog: Product[];
+  curated: boolean;
+}) {
   const [start, set] = useState(0);
-  const pieces = [...catalog].sort(
-    (a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured),
-  );
+  const pieces = curated
+    ? catalog
+    : [...catalog].sort(
+        (a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured),
+      );
   if (!pieces.length) return null;
   return (
     <section className="chapter" id="edit">

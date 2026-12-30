@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-export default function HomeBanner() {
+import type { Boutique } from "@/constants/boutique";
+export default function HomeBanner({ site }: { site: Boutique }) {
   return (
     <>
       <section className="chapter" id="collections">
@@ -14,21 +15,31 @@ export default function HomeBanner() {
           </Link>
         </div>
         <div className="panels">
-          {["Women", "Men", "Accessories"].map((name, i) => (
+          {site.collections.map(({ name, label, photo }) => (
             <Link
               key={name}
               href={"/shop?collection=" + name}
               className="panel"
             >
               <Image
-                src="/images/editorial/edits.png"
+                src={photo ?? "/images/editorial/edits.png"}
                 alt=""
                 fill
                 sizes="100vw"
-                style={{ objectPosition: ["left", "center", "right"][i] }}
+                style={{
+                  objectPosition: photo
+                    ? "center"
+                    : (
+                        {
+                          Women: "left",
+                          Men: "center",
+                          Accessories: "right",
+                        } as Record<string, string>
+                      )[name],
+                }}
               />
               <span>
-                {name}
+                {label}
                 <ArrowUpRight />
               </span>
             </Link>

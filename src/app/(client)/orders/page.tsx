@@ -9,10 +9,10 @@ export default async function Orders() {
   const guest = (await cookies()).get("fashila-guest")?.value;
   const admin = !!userId && userId === process.env.FASHILA_ADMIN_ID;
   const orders = admin
-    ? history(null)
+    ? await history(null)
     : [
-        ...(userId ? history(userId) : []),
-        ...(guest ? history("guest:" + guest) : []),
+        ...(userId ? await history(userId) : []),
+        ...(guest ? await history("guest:" + guest) : []),
       ];
   return (
     <section className="max-w-3xl mx-auto p-6 space-y-5">

@@ -72,7 +72,7 @@ export default async function Shop({
         <button className="bg-dark-green text-white">Search</button>
       </form>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {available(products).map((p) => (
+        {(await available(products)).map((p) => (
           <ProductCard key={p._id} product={p} />
         ))}
         {!products.length && <p>No matching products.</p>}

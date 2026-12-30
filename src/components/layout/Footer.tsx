@@ -1,9 +1,10 @@
 import Link from "next/link";
-export default function Footer() {
+import type { Boutique } from "@/constants/boutique";
+export default function Footer({ site }: { site: Boutique }) {
   return (
     <footer className="foot">
       <Link href="/" className="brand">
-        Fashila
+        {site.brand}
       </Link>
       <div>
         <Link href="/shop">Shop all</Link>
@@ -11,7 +12,7 @@ export default function Footer() {
         <Link href="/cart">Shopping bag</Link>
         <Link href="/orders">Orders</Link>
       </div>
-      <p>Cash on delivery · Free shipping from $200</p>
+      <p>{site.footer}</p>
     </footer>
   );
 }

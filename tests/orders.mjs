@@ -19,12 +19,20 @@ function load(name) {
   });
   const api = {};
   new Function("exports", "require", outputText)(api, (id) =>
-    id === "./commerce" ? commerce : local(id),
+    id === "./commerce"
+      ? commerce
+      : id === "./sqlite"
+        ? load("sqlite")
+        : local(id),
   );
   return api;
 }
 const commerce = load("commerce");
-const { reserve, history, available, changeStatus } = load("orders");
+if (process.argv.includes("--pg")) {
+  await testPostgres();
+}
+
+const { reserve, history, available, changeStatus } = load("sqlite");
 process.chdir(tmp);
 assert.equal(commerce.cents({ price: 150, discount: 10 }), 14000);
 assert.equal(commerce.shipping(19999), 500);
@@ -49,3 +57,49 @@ assert.equal(reserve({ ...order, id: "two" }, stock), null);
 console.log(
   "Passed: pricing, shipping, duplicate submissions, isolation, stock and cancellation",
 );
+
+async function testPostgres() {
+  const { default: env } = await import("@next/env");
+  env.loadEnvConfig(process.cwd(), true);
+  if (!process.env.DATABASE_URL) throw Error("Missing DATABASE_URL");
+  const { default: postgres } = await import("postgres");
+  const schema = "test_" + crypto.randomUUID().replaceAll("-", "");
+  const sql = postgres(process.env.DATABASE_URL, {
+    connection: { search_path: schema },
+  });
+  globalThis.fashilaDB = sql;
+  try {
+    await sql`CREATE SCHEMA ${sql(schema)}`;
+    await sql`CREATE TABLE fashila_orders (LIKE public.fashila_orders INCLUDING ALL)`;
+    const store = load("orders");
+    const order = {
+      id: "one",
+      owner: "a",
+      created: new Date().toISOString(),
+      status: "pending",
+      lines: [{ id: "a", qty: 2, name: "coat" }],
+    };
+    const stocks = new Map([["a", 2]]);
+    const results = await Promise.all(
+      ["one", "two"].map((id) => store.reserve({ ...order, id }, stocks)),
+    );
+    assert.equal(results.filter((r) => r === null).length, 1);
+    assert.equal((await store.history("b")).length, 0);
+    const [saved] = await store.history("a");
+    assert.equal(await store.reserve(saved, stocks), null);
+    assert.equal((await store.history(null)).length, 1);
+    assert.equal((await store.available([{ _id: "a", stock: 2 }]))[0].stock, 0);
+    await assert.rejects(store.changeStatus(saved.id, "pending", "delivered"));
+    await store.changeStatus(saved.id, "pending", "cancelled");
+    assert.equal((await store.available([{ _id: "a", stock: 2 }]))[0].stock, 2);
+    console.log(
+      "PostgreSQL passed: concurrent checkout, isolation, idempotence and stock",
+    );
+  } finally {
+    try {
+      await sql`DROP SCHEMA IF EXISTS ${sql(schema)} CASCADE`;
+    } finally {
+      await sql.end();
+    }
+  }
+}

@@ -1,21 +1,26 @@
 import Image from "next/image";
-import { stories } from "@/constants/journal";
+import { initialBoutique, type Story } from "@/constants/boutique";
 export default function Plate({
-  index,
+  story,
   priority = false,
 }: {
-  index: number;
+  story: Story;
   priority?: boolean;
 }) {
+  const panel = initialBoutique.stories.findIndex((s) => s.slug === story.slug);
   return (
     <div className="plate">
       <Image
-        src="/images/editorial/journal.png"
-        alt={stories[index].alt}
+        src={story.photo ?? "/images/editorial/journal.png"}
+        alt={story.alt}
         fill
         priority={priority}
-        sizes="150vw"
-        style={{ objectPosition: ["left", "center", "right"][index] }}
+        sizes={story.photo ? "60vw" : "150vw"}
+        style={{
+          objectPosition: story.photo
+            ? "center"
+            : (["left", "center", "right"][panel] ?? "center"),
+        }}
       />
     </div>
   );

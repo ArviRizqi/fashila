@@ -24,7 +24,8 @@ const links = [
   ["Journal", "/#journal"],
   ["Orders", "/orders"],
 ];
-export default function Header() {
+import type { Boutique } from "@/constants/boutique";
+export default function Header({ site }: { site: Boutique }) {
   const ready = useReady();
   const count = useCartStore((s) => s.getTotalItems());
   const saved = useCartStore((s) => s.favorites.length);
@@ -43,7 +44,7 @@ export default function Header() {
             <Menu />
           </DialogTrigger>
           <DialogContent className="rounded-none">
-            <DialogTitle className="brand">Fashila</DialogTitle>
+            <DialogTitle className="brand">{site.brand}</DialogTitle>
             {[...links, ["Favorites", "/favorite"]].map(([label, url]) => (
               <DialogClose asChild key={url}>
                 <Link className="border-b py-3" href={url}>
@@ -55,10 +56,10 @@ export default function Header() {
         </Dialog>
       </div>
       <Link className="brand" href="/">
-        Fashila
+        {site.brand}
       </Link>
       <div className="tools">
-        <SearchBar />
+        <SearchBar site={site} />
         <ClerkLoaded>
           <SignedOut>
             <SignInButton mode="modal">
