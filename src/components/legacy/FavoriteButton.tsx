@@ -1,5 +1,5 @@
 "use client";
-import { useReady } from "./Buy";
+import { useReady } from "@/hooks/useReady";
 import { useCartStore } from "@/store/useCartStore";
 import { Heart } from "lucide-react";
 import Link from "next/link";

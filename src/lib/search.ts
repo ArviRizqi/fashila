@@ -1,4 +1,4 @@
-import type { Product } from "../../sanity.types";
+import type { Product } from "@sanity-types";
 export type SearchPiece = Pick<
   Product,
   "_id" | "name" | "slug" | "variant" | "price" | "discount" | "images"

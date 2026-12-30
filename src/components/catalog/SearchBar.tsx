@@ -10,12 +10,12 @@ import {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from "./ui/dialog";
+} from "@/components/ui/dialog";
 import { findPieces, matches, type SearchPiece } from "@/lib/search";
 import { stories } from "@/constants/journal";
 import { urlFor } from "@/sanity/lib/image";
 import { money, cents } from "@/lib/commerce";
-import Plate from "./Plate";
+import Plate from "@/components/journal/Plate";
 export default function SearchBar() {
   const router = useRouter();
   const [open, setOpen] = useState(false);

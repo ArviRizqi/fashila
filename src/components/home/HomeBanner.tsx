@@ -21,7 +21,7 @@ export default function HomeBanner() {
               className="panel"
             >
               <Image
-                src="/edits.png"
+                src="/images/editorial/edits.png"
                 alt=""
                 fill
                 sizes="100vw"

@@ -1,11 +1,11 @@
 import React, {FC} from 'react'
-import Logo from './Logo';
+import Logo from '@/components/legacy/Logo';
 import { X } from 'lucide-react';
 import { headerData } from '@/constants/data';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useOutsideClick } from '../../hooks';
-import SocialMedia from './SocialMedia';
+import { useOutsideClick } from '@/hooks/useOutsideClick';
+import SocialMedia from '@/components/legacy/SocialMedia';
 interface SidebarMenuProps {
   isOpen: boolean;
   onClose: () => void;

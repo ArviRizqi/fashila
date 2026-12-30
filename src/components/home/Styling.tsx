@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Shuffle, RefreshCw } from "lucide-react";
-import type { Product } from "../../sanity.types";
-import ProductCard from "./ProductCard";
+import type { Product } from "@sanity-types";
+import ProductCard from "@/components/catalog/ProductCard";
 import { cents, money } from "@/lib/commerce";
 const groups = [
   ["Clothing", "woman-clothes", "man-clothes"],

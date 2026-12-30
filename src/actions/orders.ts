@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { client } from "@/sanity/lib/client";
 import { reserve, changeStatus } from "@/lib/orders";
 import { cents, shipping, type Line } from "@/lib/commerce";
-import type { Product } from "../../sanity.types";
+import type { Product } from "@sanity-types";
 export async function placeOrder(
   id: string,
   items: Pick<Line, "id" | "qty" | "unit">[],

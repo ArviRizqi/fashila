@@ -1,11 +1,11 @@
 import { available } from "@/lib/orders";
 import React from "react";
 import { client } from "@/sanity/lib/client";
-import Gallery from "@/components/Gallery";
+import Gallery from "@/components/catalog/Gallery";
 
-import Container from "@/components/Container";
-import { Product } from "../../../../../sanity.types";
-import Buy from "@/components/Buy";
+import Container from "@/components/layout/Container";
+import type { Product } from "@sanity-types";
+import Buy from "@/components/cart/Buy";
 import { cents, money } from "@/lib/commerce";
 export const dynamic = "force-dynamic";
 export default async function ProductDetailsPage({

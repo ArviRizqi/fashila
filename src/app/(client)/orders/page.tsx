@@ -2,7 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { cookies } from "next/headers";
 import { history } from "@/lib/orders";
 import { money, nextStatus } from "@/lib/commerce";
-import { updateOrder } from "@/app/actions";
+import { updateOrder } from "@/actions/orders";
 import Link from "next/link";
 export default async function Orders() {
   const { userId } = await auth();

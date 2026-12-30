@@ -1,15 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useReady } from "@/hooks/useReady";
 import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useCartStore } from "@/store/useCartStore";
 import { cents } from "@/lib/commerce";
-import type { Product } from "../../sanity.types";
-export function useReady() {
-  const [ready, set] = useState(false);
-  useEffect(() => set(true), []);
-  return ready;
-}
+import type { Product } from "@sanity-types";
 export default function Buy({ product: p }: { product: Product }) {
   const ready = useReady();
   const { cart, addToCart, favorites, toggle } = useCartStore();

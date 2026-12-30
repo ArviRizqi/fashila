@@ -2,9 +2,9 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { useCartStore } from "@/store/useCartStore";
-import { useReady } from "./Buy";
+import { useReady } from "@/hooks/useReady";
 import { cents, money, shipping } from "@/lib/commerce";
-import { placeOrder } from "@/app/actions";
+import { placeOrder } from "@/actions/orders";
 export default function Basket({ checkout = false }: { checkout?: boolean }) {
   const { cart, updateQuantity, removeFromCart, clearCart } = useCartStore();
   const [error, setError] = useState("");

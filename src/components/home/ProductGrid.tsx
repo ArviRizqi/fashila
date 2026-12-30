@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import type { Product } from "../../sanity.types";
-import ProductCard from "./ProductCard";
+import type { Product } from "@sanity-types";
+import ProductCard from "@/components/catalog/ProductCard";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 export default function ProductGrid({ catalog }: { catalog: Product[] }) {
   const [start, set] = useState(0);

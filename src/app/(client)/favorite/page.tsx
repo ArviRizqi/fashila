@@ -1,6 +1,6 @@
 "use client";
-import ProductCard from "@/components/ProductCard";
-import { useReady } from "@/components/Buy";
+import ProductCard from "@/components/catalog/ProductCard";
+import { useReady } from "@/hooks/useReady";
 import { useCartStore } from "@/store/useCartStore";
 import Link from "next/link";
 export default function Favorites() {

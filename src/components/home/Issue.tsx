@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { stories } from "@/constants/journal";
-import Plate from "./Plate";
+import Plate from "@/components/journal/Plate";
 export default function Issue({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [index, set] = useState(0);

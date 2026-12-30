@@ -2,7 +2,7 @@
 
 Fashila adalah butik digital yang memadukan majalah gaya dengan toko pakaian. Pengunjung bisa mulai dari sebuah pertanyaan sederhana: **bagaimana memadukan mantel berpotongan lebar tanpa membuat seluruh tampilan terasa berat?** Di Fashila, mereka bisa membaca tipsnya, mencoba kombinasi pakaian, lalu memilih barang yang ingin dibeli.
 
-![Editorial Fashila: mantel merah anggur, proses membentuk lipatan kain, dan anting emas](./public/journal.png)
+![Editorial Fashila: mantel merah anggur, proses membentuk lipatan kain, dan anting emas](./public/images/editorial/journal.png)
 
 ## Dari inspirasi ke ruang ganti
 
@@ -37,6 +37,20 @@ Di katalog, produk bisa disaring berdasarkan jenis dan diurutkan menurut harga. 
 | Pesanan | Server Actions memeriksa ulang harga dan stok sebelum menyimpan pesanan di SQLite |
 
 **Status:** alur belanja mendukung pembayaran di tempat (COD). Konfirmasi pelanggan dan penagihan masih manual. Belum ada integrasi pembayaran online atau API kurir.
+
+## Struktur proyek
+
+| Lokasi | Isi |
+| --- | --- |
+| [src/app](./src/app) | Rute pengunjung di `(client)`, API katalog di `api`, dan Sanity Studio di `studio` |
+| [src/components](./src/components) | Komponen berdasarkan fungsi: `layout`, `home`, `catalog`, `journal`, dan `cart`. Komponen dasar ada di `ui`; versi lama yang tidak digunakan halaman aktif ada di `legacy`. |
+| [src/actions](./src/actions) dan [src/lib](./src/lib) | Server Actions untuk pesanan, perhitungan harga, pencarian, dan akses SQLite |
+| [src/hooks](./src/hooks) dan [src/store](./src/store) | Hook React bersama dan state keranjang serta favorit |
+| [src/sanity](./src/sanity) dan [src/constants](./src/constants) | Skema dan klien Sanity, data kategori, serta artikel jurnal |
+| [src/styles](./src/styles) dan [public/images/editorial](./public/images/editorial) | CSS toko dan foto kampanye |
+| [tests](./tests) | Pengujian logika pesanan |
+
+Gunakan `@/` untuk impor dari `src/` dan `@sanity-types` untuk tipe hasil generasi Sanity di root proyek.
 
 ## Menjalankan secara lokal
 

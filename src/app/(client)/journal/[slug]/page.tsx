@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { stories } from "@/constants/journal";
 import Link from "next/link";
-import Plate from "@/components/Plate";
+import Plate from "@/components/journal/Plate";
 export function generateStaticParams() {
   return stories.map(({ slug }) => ({ slug }));
 }

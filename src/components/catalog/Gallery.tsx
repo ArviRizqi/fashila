@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
-import type { Product } from "../../sanity.types";
+import type { Product } from "@sanity-types";
 export default function Gallery({ product }: { product: Product }) {
   const [index, set] = useState(0);
   const [zoom, toggle] = useState(false);

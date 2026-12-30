@@ -10,7 +10,7 @@ export default function Plate({
   return (
     <div className="plate">
       <Image
-        src="/journal.png"
+        src="/images/editorial/journal.png"
         alt={stories[index].alt}
         fill
         priority={priority}

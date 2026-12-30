@@ -1,4 +1,4 @@
-import type { Product } from "../../sanity.types";
+import type { Product } from "@sanity-types";
 export const cents = (p: Pick<Product, "price" | "discount">) =>
   Math.round(((p.price ?? 0) - (p.discount ?? 0)) * 100);
 export const money = (n: number) =>

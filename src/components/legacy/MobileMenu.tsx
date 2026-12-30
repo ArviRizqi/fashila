@@ -1,7 +1,7 @@
 "use client";
 import { AlignLeft } from "lucide-react";
 import React, { useState } from "react";
-import SidebarMenu from "./SidebarMenu";
+import SidebarMenu from "@/components/legacy/SidebarMenu";
 
 const MobialeMenu = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

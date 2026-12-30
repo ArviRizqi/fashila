@@ -8,13 +8,14 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogDescription,
-} from "./ui/dialog";
-import type { Product } from "../../sanity.types";
+} from "@/components/ui/dialog";
+import type { Product } from "@sanity-types";
 import { urlFor } from "@/sanity/lib/image";
 import { money, cents } from "@/lib/commerce";
 import { useCartStore } from "@/store/useCartStore";
-import Buy, { useReady } from "./Buy";
-import Gallery from "./Gallery";
+import Buy from "@/components/cart/Buy";
+import { useReady } from "@/hooks/useReady";
+import Gallery from "@/components/catalog/Gallery";
 export default function ProductCard({ product: p }: { product: Product }) {
   const url = "/shop/" + p.slug?.current;
   const ready = useReady();

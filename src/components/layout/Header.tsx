@@ -1,5 +1,5 @@
 "use client";
-import SearchBar from "./SearchBar";
+import SearchBar from "@/components/catalog/SearchBar";
 import Link from "next/link";
 import {
   ClerkLoaded,
@@ -15,8 +15,8 @@ import {
   DialogTitle,
   DialogTrigger,
   DialogClose,
-} from "./ui/dialog";
-import { useReady } from "./Buy";
+} from "@/components/ui/dialog";
+import { useReady } from "@/hooks/useReady";
 import { useCartStore } from "@/store/useCartStore";
 const links = [
   ["Shop all", "/shop"],

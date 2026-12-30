@@ -1,8 +1,8 @@
 import { findPieces } from "@/lib/search";
 import { available } from "@/lib/orders";
 import { client } from "@/sanity/lib/client";
-import ProductCard from "@/components/ProductCard";
-import type { Product } from "../../../../sanity.types";
+import ProductCard from "@/components/catalog/ProductCard";
+import type { Product } from "@sanity-types";
 import { productType } from "@/constants/data";
 export default async function Shop({
   searchParams,
