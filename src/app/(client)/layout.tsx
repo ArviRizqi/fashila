@@ -1,16 +1,22 @@
+import "@fontsource-variable/dm-sans";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import type { Metadata } from "next";
 import "../globals.css";
+import "../boutique.css";
+import "../issue.css";
+import "../refine.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import {ClerkProvider} from "@clerk/nextjs";
-
+import { ClerkProvider } from "@clerk/nextjs";
 
 export const metadata: Metadata = {
-  title:{
-    template: "%s - Fashila online store",
-    default: "Fashila online store"
+  title: {
+    template: "%s - Fashila — Fashion Boutique",
+    default: "Fashila — Fashion Boutique",
   },
-  description: "Fashila is an online store for fashion products, offering a wide range of clothing, accessories, and more.",
+  description:
+    "Fashila is an online store for fashion products, offering a wide range of clothing, accessories, and more.",
 };
 
 export default function RootLayout({
@@ -20,13 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-        <div className="flex flex-col min-h-screen">
-          <Header />
-          <main className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </div>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
     </ClerkProvider>
   );
 }

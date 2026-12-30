@@ -1,56 +1,79 @@
-import React from 'react'
-import { Product } from '../../sanity.types'
-import Image from 'next/image'
-import { urlFor } from '@/sanity/lib/image'
-import Link from 'next/link'
-
-const ProductCard = ({product}: {product: Product}) => {
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { Plus, Heart } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  DialogDescription,
+} from "./ui/dialog";
+import type { Product } from "../../sanity.types";
+import { urlFor } from "@/sanity/lib/image";
+import { money, cents } from "@/lib/commerce";
+import { useCartStore } from "@/store/useCartStore";
+import Buy, { useReady } from "./Buy";
+import Gallery from "./Gallery";
+export default function ProductCard({ product: p }: { product: Product }) {
+  const url = "/shop/" + p.slug?.current;
+  const ready = useReady();
+  const saved =
+    useCartStore((s) => s.favorites.some((x) => x._id === p._id)) && ready;
+  const toggle = useCartStore((s) => s.toggle);
+  const price = cents(p) > 0 ? money(cents(p)) : "Unavailable";
   return (
-    <div className="group border border-gray-200 rounded-lg overflow-hidden bg-white hover:shadow-md transition-shadow">
-      <Link href={`/shop/${product?.slug?.current}`}>
-        <div className="relative aspect-square bg-gray-100 overflow-hidden">
-          {product?.images && product.images.length > 0 ? (
-            <Image 
-              src={urlFor(product.images[0]).url()} 
-              alt={product.name || "Product Image"} 
+    <article className="piece">
+      <div className="frame">
+        <Link href={url}>
+          {p.images?.[0] && (
+            <Image
+              unoptimized
               fill
-              className="object-cover group-hover:scale-105 transition-transform duration-300"
+              sizes="(max-width:768px) 50vw, 25vw"
+              src={urlFor(p.images[0])
+                .width(800)
+                .auto("format")
+                .quality(82)
+                .url()}
+              alt={p.name ?? "Product"}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400">No Image</div>
           )}
-          {product?.status && (
-            <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded capitalize">
-              {product.status}
-            </div>
-          )}
-        </div>
-      </Link>
-      
-      <div className="p-4">
-        <Link href={`/shop/${product?.slug?.current}`}>
-          <h3 className="text-sm font-medium text-gray-900 truncate">{product?.name}</h3>
         </Link>
-        <p className="mt-1 text-xs text-gray-500 line-clamp-1">{product?.description}</p>
-        
-        <div className="mt-3 flex items-center justify-between">
-          <div className="flex flex-col">
-            {product?.discount ? (
-              <div className="flex items-center space-x-2">
-                <span className="text-lg font-bold text-gray-900">${product.price - product.discount}</span>
-                <span className="text-sm text-gray-400 line-through">${product.price}</span>
-              </div>
-            ) : (
-              <span className="text-lg font-bold text-gray-900">${product?.price}</span>
-            )}
-          </div>
-          <button className="bg-black text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors">
-            Add to Cart
-          </button>
-        </div>
+        <button
+          className="save"
+          aria-label="Save favorite"
+          aria-pressed={saved}
+          onClick={() => toggle(p)}
+        >
+          <Heart fill={saved ? "currentColor" : "none"} />
+        </button>
+        <Dialog>
+          <DialogTrigger className="peek" aria-label={"Quick view " + p.name}>
+            <Plus />
+            <span>Quick view</span>
+          </DialogTrigger>
+          <DialogContent className="rounded-none sm:max-w-3xl sm:grid-cols-2 max-h-[90dvh] overflow-auto">
+            <Gallery product={p} />
+            <div className="self-center p-3">
+              <DialogTitle className="display">{p.name}</DialogTitle>
+              <p className="my-4">{price}</p>
+              <DialogDescription>
+                {p.description || "From the Fashila collection"}
+              </DialogDescription>
+              <Buy product={p} />
+              <Link
+                className="inline-block mt-6 underline underline-offset-4 text-sm"
+                href={url}
+              >
+                View full details
+              </Link>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
-    </div>
-  )
+      <Link href={url}>{p.name}</Link>
+      <p>{price}</p>
+    </article>
+  );
 }
-
-export default ProductCard

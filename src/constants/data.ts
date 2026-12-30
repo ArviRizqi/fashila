@@ -1,33 +1,14 @@
 export const headerData = [
   { title: "Home", href: "/" },
   { title: "Shop", href: "/shop" },
-  { title: "Blog", href: "/blog" },
+  { title: "Orders", href: "/orders" },
   // {title: 'Contact', href: '/contact'},
-  { title: "Hot Deal", href: "/deal" },
+  { title: "Hot Deal", href: "/shop?deal=1" },
 ];
 export const quickLinksData = [
-  { title: "About us", href: "/about" },
-  { title: "Contact us", href: "/contact" },
-  { title: "Terms & Conditions", href: "/terms" },
-  { title: "Privacy Policy", href: "/privacy" },
-  { title: "FAQs", href: "/faqs" },
-  { title: "Help", href: "/help" },
-];
-export const categoriesData = [
-  { title: "Accessories", href: "accessories" },
-  { title: "Analog Watch", href: "analog-watch" },
-  { title: "Bomber Jacket", href: "bomber-jacket" },
-  { title: "High Heels", href: "high-heels" },
-  { title: "Loafers Shoes", href: "loafers-shoes" },
-  { title: "Jewelry", href: "jewelry" },
-  { title: "Long Pants", href: "long-pants" },
-  { title: "Long Sleeve Shirt", href: "long-sleeve-shirt" },
-  { title: "Peacoat Jacket", href: "peacoat-jacket" },
-  { title: "Shirt", href: "shirt" },
-  { title: "Skirt", href: "skirt" },
-  { title: "Smartwatches", href: "smartwatches" },
-  { title: "Sport Shoes", href: "sport-shoes" },
-  { title: "Sweeter and Hoodie", href: "sweeter-and-hoodie" },
+  ...headerData,
+  { title: "Cart", href: "/cart" },
+  { title: "Favorites", href: "/favorite" },
 ];
 export const productType = [
   { title: "Woman Clothes", value: "woman-clothes" },

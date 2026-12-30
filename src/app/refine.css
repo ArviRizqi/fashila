@@ -1,0 +1,337 @@
+body {
+  --sans: "DM Sans Variable", sans-serif;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --ease: cubic-bezier(0.22, 0.68, 0.23, 1);
+  --paper: #faf9f5;
+  --wine: #592632;
+}
+body,
+.issue,
+.reading,
+.folio,
+.inklink,
+.pagination,
+.finder {
+  font-family: var(--sans);
+}
+.mast nav,
+.tools {
+  font-size: 14px;
+  letter-spacing: 0.005em;
+  font-weight: 450;
+}
+.mast nav {
+  gap: clamp(18px, 2.1vw, 44px);
+}
+.brand {
+  font: 600 clamp(36px, 3.65vw, 64px)/1 var(--display);
+  text-transform: none;
+  letter-spacing: -0.045em;
+}
+.mast nav a:after {
+  transition: transform 0.48s var(--ease);
+}
+.tools svg {
+  transition: transform 0.52s var(--ease);
+}
+.tools :hover > svg {
+  transform: translateY(-1px);
+}
+.cover {
+  background: #f3f0e9;
+}
+.cover h1 {
+  font-family: var(--display);
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  font-size: min(10vw, 19svh);
+}
+.cover h1 em,
+.journalRow em,
+.chapter h2 em,
+.journal h2 em,
+.styling em {
+  font: italic 500 1em/0.98 var(--display);
+}
+.cover .folio,
+.journal .folio,
+.styling .folio,
+.cover .inklink {
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0.015em;
+}
+.copy .folio {
+  color: #675d55;
+}
+.copy .folio i {
+  width: 26px;
+  opacity: 0.5;
+}
+.inklink,
+.inklink:hover {
+  gap: 16px;
+}
+.inklink svg {
+  transition: transform 0.55s var(--ease);
+}
+.inklink:hover svg {
+  transform: translate(3px, -3px);
+}
+.parallax {
+  position: relative;
+}
+.crop {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.85s ease,
+    transform 1.25s var(--ease);
+}
+.crop[aria-hidden="true"] {
+  opacity: 0;
+  transform: scale(1.035);
+}
+.crop img,
+.panel img {
+  filter: saturate(0.81) contrast(0.97);
+}
+.headline {
+  animation: softEnter 0.72s var(--ease);
+}
+.pagination i {
+  transition: width 0.75s var(--ease);
+}
+.journalRow:hover .plate {
+  transform: scale(1.04);
+}
+.journalRow .plate,
+.piece img {
+  transition: transform 0.85s var(--ease);
+}
+.catalog form {
+  align-items: center;
+  border-bottom: 1px solid #cec8bc;
+  padding-bottom: 10px;
+  font-size: 14px;
+}
+.catalog form > * {
+  border: 0;
+  padding: 10px;
+}
+.catalog form #search {
+  font: italic 500 26px var(--display);
+}
+.catalog form button {
+  padding: 12px 30px;
+}
+.finder[data-slot="dialog-content"] {
+  position: fixed;
+  inset: 0 0 auto;
+  margin: auto;
+  translate: none;
+  transform: none;
+  max-width: none;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  padding: 40px max(6vw, calc((100vw - 1200px) / 2)) 48px;
+  color: #302721;
+  max-height: 90dvh;
+  overflow: auto;
+  display: block;
+}
+.finder[data-state="open"] {
+  animation: dropIn 0.46s var(--ease);
+}
+.finder[data-state="closed"] {
+  animation: dropIn 0.22s ease-in reverse;
+}
+.finder > button {
+  top: 20px;
+  right: 24px;
+  padding: 7px;
+}
+.finder form {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #92887e;
+  padding: 10px 0 17px;
+}
+.finder input {
+  font: 500 italic clamp(26px, 3vw, 48px)/1.2 var(--display);
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+.finder input::placeholder {
+  color: #887e76;
+}
+.finder form:focus-within {
+  border-color: var(--wine);
+}
+.findBody {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 5%;
+  margin-top: 26px;
+  font-size: 14px;
+}
+.findBody h3 {
+  font-size: 12px;
+  color: #6a605a;
+  margin-bottom: 15px;
+}
+.findBody aside button {
+  display: block;
+  margin: 7px 0;
+}
+.findBody aside h3:not(:first-child) {
+  margin-top: 28px;
+}
+.findBody aside a,
+.findAll {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 10px 0;
+}
+.findBody .plate {
+  width: 38px;
+  flex-shrink: 0;
+}
+.findGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.findGrid a {
+  animation: softEnter 0.45s var(--ease);
+  line-height: 1.4;
+}
+.findGrid a div {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: #efede7;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.findGrid img {
+  object-fit: contain;
+  padding: 6%;
+  mix-blend-mode: multiply;
+  transition: transform 0.7s var(--ease);
+}
+.findGrid a:hover img {
+  transform: scale(1.055);
+}
+.findGrid small {
+  display: block;
+  margin-top: 5px;
+  color: #6d6259;
+}
+.findBody button:hover,
+.findBody a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.findBody p {
+  overflow-wrap: anywhere;
+}
+.findAll {
+  margin-top: 24px;
+  color: var(--wine);
+  width: fit-content;
+}
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes softEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 960px) {
+  .mast nav {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .findGrid {
+    gap: 10px;
+  }
+  .findBody {
+    gap: 3%;
+    font-size: 13px;
+  }
+}
+@media (max-width: 680px) {
+  .mast > .brand {
+    font-size: 30px;
+    letter-spacing: -0.045em;
+  }
+  .cover h1 {
+    font-size: min(16vw, 8.6svh);
+  }
+  .finder[data-slot="dialog-content"] {
+    padding: 42px 5vw 26px;
+  }
+  .finder form {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .finder form svg {
+    width: 18px;
+  }
+  .finder input {
+    font-size: 23px;
+  }
+  .findBody {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 22px;
+    margin-top: 20px;
+  }
+  .findGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .findGrid a div {
+    aspect-ratio: 1;
+  }
+  .findBody aside button {
+    display: inline-block;
+    margin: 0 16px 0 0;
+  }
+  .findAll {
+    margin-top: 14px;
+  }
+  .finder > button {
+    top: 8px;
+    right: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline,
+  .findGrid a,
+  .finder[data-state] {
+    animation: none;
+  }
+  .crop,
+  .pagination i {
+    transition: none;
+  }
+}

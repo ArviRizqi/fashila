@@ -1,40 +1,84 @@
-import Container from "./Container";
-import React from "react";
-import Logo from "./Logo";
-import Headermanu from "./HeaderMenu";
+"use client";
 import SearchBar from "./SearchBar";
-import CartIcon from "./CartIcon";
-import FavoriteButton from "./FavoriteButton";
-import SignIn from "./SignIn";
-import MobileMenu from "./MobileMenu";
-import { ClerkLoaded, SignedIn, UserButton } from "@clerk/nextjs";
-import { currentUser } from "@clerk/nextjs/server";
-
-const Header = async () => {
-  const user = await currentUser();
-  
+import Link from "next/link";
+import {
+  ClerkLoaded,
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  UserButton,
+} from "@clerk/nextjs";
+import { Menu, Heart, ShoppingBag, UserRound } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose,
+} from "./ui/dialog";
+import { useReady } from "./Buy";
+import { useCartStore } from "@/store/useCartStore";
+const links = [
+  ["Shop all", "/shop"],
+  ["Collections", "/#collections"],
+  ["Journal", "/#journal"],
+  ["Orders", "/orders"],
+];
+export default function Header() {
+  const ready = useReady();
+  const count = useCartStore((s) => s.getTotalItems());
+  const saved = useCartStore((s) => s.favorites.length);
   return (
-    <header className="bg-white border-b border-gray-800/20 px-5">
-      <Container className="flex justify-between items-center py-5 ">
-        <div className="w-auto md:w-1/3 flex items-center justify-start gap-2.5 md:gap-0">
-          <MobileMenu />
-          <Logo />
-        </div>
-        <Headermanu />
-        <div className="w-auto md:w-1/3 flex items-center justify-end gap-5">
-          <SearchBar />
-          <CartIcon />
-          <FavoriteButton />
-          <ClerkLoaded>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
-          </ClerkLoaded>
-          {!user && <SignIn />}
-        </div>
-      </Container>
+    <header className="mast">
+      <nav>
+        {links.map(([label, url]) => (
+          <Link key={url} href={url}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div className="mini">
+        <Dialog>
+          <DialogTrigger aria-label="Menu">
+            <Menu />
+          </DialogTrigger>
+          <DialogContent className="rounded-none">
+            <DialogTitle className="brand">Fashila</DialogTitle>
+            {[...links, ["Favorites", "/favorite"]].map(([label, url]) => (
+              <DialogClose asChild key={url}>
+                <Link className="border-b py-3" href={url}>
+                  {label}
+                </Link>
+              </DialogClose>
+            ))}
+          </DialogContent>
+        </Dialog>
+      </div>
+      <Link className="brand" href="/">
+        Fashila
+      </Link>
+      <div className="tools">
+        <SearchBar />
+        <ClerkLoaded>
+          <SignedOut>
+            <SignInButton mode="modal">
+              <button aria-label="Sign in">
+                <UserRound />
+              </button>
+            </SignInButton>
+          </SignedOut>
+          <SignedIn>
+            <UserButton />
+          </SignedIn>
+        </ClerkLoaded>
+        <Link href="/favorite" aria-label="Favorites">
+          <Heart fill={ready && saved ? "currentColor" : "none"} />
+        </Link>
+        <Link href="/cart" aria-label="Shopping bag">
+          <ShoppingBag />
+          <span>({ready ? count : 0})</span>
+        </Link>
+      </div>
     </header>
   );
 }
-
-export default Header;

@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fashila
 
-## Getting Started
+Toko fashion Next.js dengan katalog Sanity, akun Clerk dan checkout COD.
+Gunakan Node.js 24+ dengan SQLite bawaan (diuji dengan 26.15). Jika memakai NVM, cek node -v di terminal yang menjalankan server.
 
-First, run the development server:
+## Menjalankan
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. npm ci --legacy-peer-deps (versi React dan Clerk saat ini memiliki konflik peer).
+2. Isi .env.local: NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY dan CLERK_SECRET_KEY. Gunakan dataset produk yang dapat dibaca publik. Jangan commit rahasia.
+3. Tambahkan FASHILA_ADMIN_ID berisi ID user Clerk pengelola, bukan email. Restart server. Tanpa ID ini tidak ada akun yang dapat melihat semua pesanan.
+4. npm run dev, lalu buka http://localhost:3000. Untuk produksi: npm run build lalu npm start. Gunakan HTTPS dan kunci produksi Clerk.
+5. npm test memeriksa harga, ongkir, stok, isolasi pemilik, duplikasi dan pembatalan pada database sementara. npm run lint untuk pemeriksaan kode.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Operasional
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- /studio: kelola produk. Harga dan diskon nominal dalam USD. Isi slug, nama, harga dan stok. Stok Sanity adalah jumlah awal ditambah pengadaan berikutnya. Jangan mengurangi stok Sanity lagi ketika barang terjual: toko mengurangi semua pesanan selain cancelled secara lokal.
+- /shop: cari nama/kategori, filter jenis, urutkan harga. /favorite dan /cart disimpan per browser. Tambahkan produk kembali bila harga berubah.
+- /checkout: nominal uji pengiriman $5, gratis mulai $200, diatur di src/lib/commerce.ts. Konfirmasi tarif dan area layanan sebelum membuka toko. Hanya COD, tanpa gateway pembayaran atau API kurir.
+- /orders: riwayat akun dan pesanan tamu pada browser yang sama. Cookie tamu berlaku satu tahun; hindari perangkat bersama. Admin melihat semua pesanan dan mengubah pending → confirmed → shipped → delivered. Pembatalan sebelum dikirim mengembalikan stok. Konfirmasi pelanggan dan penagihan COD dilakukan manual.
+- Data alamat dan pesanan tersimpan di .data/orders.sqlite, bukan Sanity. Gunakan satu server Node dengan volume persisten, batasi akses file, dan cadangkan secara aman. Jangan gunakan filesystem sementara/serverless. Sebelum publikasi, tetapkan kebijakan privasi, retensi, perlindungan spam checkout dan pantau pesanan pending.

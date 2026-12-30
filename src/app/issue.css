@@ -1,0 +1,351 @@
+body {
+  --wine: #69182b;
+  --paper: #faf7ef;
+  background: var(--paper);
+}
+.mast > .brand,
+.issue h2,
+.issue h2 em,
+.reading h1 {
+  color: var(--wine);
+}
+.issue,
+.reading {
+  font-family: Arial, sans-serif;
+}
+.cover {
+  height: clamp(525px, 51vw, 90svh);
+  position: relative;
+  overflow: hidden;
+  color: var(--wine);
+  background: #f3eee3;
+}
+.coverPhotos {
+  position: absolute;
+  inset: 0 0 0 49%;
+  overflow: hidden;
+  clip-path: inset(0);
+  background: #ccb6a0;
+}
+.crop {
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  position: relative;
+}
+.plate {
+  position: relative;
+  aspect-ratio: 0.79;
+  overflow: hidden;
+}
+.plate img {
+  object-fit: cover;
+}
+.crop .plate {
+  width: max(100%, 80cqh);
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -44%);
+}
+.copy {
+  position: absolute;
+  left: 6%;
+  top: 44%;
+  transform: translateY(-50%);
+}
+.folio,
+.inklink,
+.pagination {
+  font:
+    500 10px/1.4 Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.copy .folio,
+.inklink,
+.pagination,
+.swap,
+.journalRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.copy i {
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+.cover h1 {
+  font-size: min(10.8vw, 20svh);
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+  margin: 3vw 0 3.5vw;
+}
+.cover h1 em {
+  display: block;
+  padding-left: 3vw;
+  font-weight: 400;
+}
+.headline {
+  animation: appear 0.7s ease-out;
+}
+.inklink {
+  width: fit-content;
+  padding: 0 0 8px;
+  border-bottom: 1px solid;
+  gap: 24px;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+.inklink:hover {
+  gap: 32px;
+  transition: 0.3s;
+}
+.pagination {
+  position: absolute;
+  bottom: 6%;
+  left: 6%;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+.pagination button {
+  padding: 8px 0;
+}
+.pagination svg {
+  stroke-width: 1.25;
+  width: 23px;
+}
+.pagination div {
+  width: 8vw;
+  background: #69182b33;
+  height: 1px;
+}
+.pagination i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transition: width 0.45s;
+}
+.styling {
+  margin-top: 6vw;
+  background: #eae4d9;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  gap: 2vw;
+  padding: 5vw 4.4vw;
+}
+.styling h2,
+.journal h2,
+.journalRow h3,
+.reading h2,
+.lead,
+.nextRead {
+  font:
+    normal clamp(44px, 6vw, 105px)/0.95 "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+}
+.styling h2,
+.journal h2 {
+  margin: 22px 0 30px;
+}
+.styling > div:first-child > p:not(.folio) {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 220px;
+}
+.styling .inklink {
+  margin: 28px 0;
+  color: var(--wine);
+}
+.swap {
+  width: 100%;
+  justify-content: space-between;
+  padding-bottom: 12px;
+}
+.swap:hover svg {
+  rotate: 90deg;
+  transition: 0.3s;
+}
+.journal {
+  padding: 8vw 9vw 0;
+}
+.journalRow {
+  border-top: 1px solid #30171042;
+  padding: 20px 0;
+  gap: 4vw;
+}
+.journalRow:last-child {
+  border-bottom: 1px solid #30171042;
+}
+.journalRow .plate {
+  width: clamp(64px, 8vw, 150px);
+  transition: 0.5s;
+}
+.journalRow h3 {
+  font-size: clamp(25px, 4.3vw, 84px);
+  margin-top: 8px;
+}
+.journalRow svg {
+  margin-left: auto;
+  width: 4vw;
+  height: 4vw;
+}
+.journalRow:hover {
+  color: var(--wine);
+}
+.journalRow:hover .plate {
+  transform: rotate(-5deg) scale(1.12);
+}
+.reading {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  gap: 7vw;
+  margin: 5vw auto;
+  padding: 0 6vw;
+  max-width: 1600px;
+}
+.reading aside {
+  position: sticky;
+  top: 5vh;
+  align-self: start;
+  max-width: 70vh;
+}
+.reading h1 {
+  margin: 36px 0;
+  font-size: clamp(47px, 6vw, 100px);
+}
+.reading h2,
+.lead,
+.nextRead {
+  font-size: clamp(25px, 2.2vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.reading section {
+  margin: 34px 0;
+}
+.reading section p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 12px;
+}
+.nextRead {
+  display: block;
+  border-top: 1px solid;
+  margin-top: 50px;
+  padding-top: 26px;
+  color: var(--wine);
+}
+@media (max-width: 900px) {
+  .styling {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .styling > div:first-child {
+    grid-column: 1/-1;
+  }
+  .styling br {
+    display: none;
+  }
+
+  .styling > div:first-child > p:not(.folio) {
+    max-width: 100%;
+  }
+  .styling .inklink {
+    margin: 18px 0;
+  }
+  .styling {
+    row-gap: 26px;
+  }
+}
+@media (max-width: 680px) {
+  .cover {
+    height: clamp(610px, 88svh, 850px);
+  }
+  .coverPhotos {
+    inset: 0 0 43%;
+  }
+  .crop .plate {
+    top: 20%;
+    transform: translate(-50%, -20%);
+  }
+  .copy {
+    top: 61%;
+    transform: none;
+  }
+  .cover h1 {
+    font-size: min(17vw, 9svh);
+    margin: 16px 0 22px;
+  }
+  .cover h1 em {
+    padding-left: 8vw;
+  }
+  .styling {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 36px 5vw;
+    gap: 24px 14px;
+  }
+  .styling > div:first-child {
+    grid-column: auto;
+  }
+  .styling h2 {
+    font-size: 36px;
+    margin: 14px 0;
+  }
+  .styling > div:first-child > p:not(.folio) {
+    font-size: 12px;
+  }
+  .styling .inklink {
+    gap: 8px;
+  }
+  .reading {
+    display: block;
+    margin: 24px 0;
+  }
+  .reading aside {
+    position: static;
+    margin: 0 auto 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crop,
+  .headline {
+    animation: none;
+  }
+}
+.parallax {
+  filter: brightness(1);
+}
+.seal {
+  position: absolute;
+  left: 49%;
+  top: 78%;
+  translate: -50% -50%;
+  width: clamp(88px, 9vw, 145px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+}
+.seal svg:first-child {
+  width: 95%;
+  fill: currentColor;
+  font: 8.4px Arial;
+  letter-spacing: 1.9px;
+}
+.seal svg + svg {
+  position: absolute;
+  width: 56%;
+  height: 56%;
+  transition: rotate .55s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seal:hover svg + svg { rotate: 90deg; }
+}
+@media (max-width: 680px) {
+  .seal { left: 83%; top: 57%; width: 82px; }
+}
