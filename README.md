@@ -1,20 +1,91 @@
-# Fashila
+# Fashila — Fashion Boutique
 
-Toko fashion Next.js dengan katalog Sanity, akun Clerk dan checkout COD.
-Gunakan Node.js 24+ dengan SQLite bawaan (diuji dengan 26.15). Jika memakai NVM, cek node -v di terminal yang menjalankan server.
+Fashila adalah butik digital yang memadukan majalah gaya dengan toko pakaian. Pengunjung bisa mulai dari sebuah pertanyaan sederhana: **bagaimana memadukan mantel berpotongan lebar tanpa membuat seluruh tampilan terasa berat?** Di Fashila, mereka bisa membaca tipsnya, mencoba kombinasi pakaian, lalu memilih barang yang ingin dibeli.
 
-## Menjalankan
+![Editorial Fashila: mantel merah anggur, proses membentuk lipatan kain, dan anting emas](./public/journal.png)
 
-1. npm ci --legacy-peer-deps (versi React dan Clerk saat ini memiliki konflik peer).
-2. Isi .env.local: NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY dan CLERK_SECRET_KEY. Gunakan dataset produk yang dapat dibaca publik. Jangan commit rahasia.
-3. Tambahkan FASHILA_ADMIN_ID berisi ID user Clerk pengelola, bukan email. Restart server. Tanpa ID ini tidak ada akun yang dapat melihat semua pesanan.
-4. npm run dev, lalu buka http://localhost:3000. Untuk produksi: npm run build lalu npm start. Gunakan HTTPS dan kunci produksi Clerk.
-5. npm test memeriksa harga, ongkir, stok, isolasi pemilik, duplikasi dan pembatalan pada database sementara. npm run lint untuk pemeriksaan kode.
+## Dari inspirasi ke ruang ganti
 
-## Operasional
+Beranda Fashila dibuka dengan sampul **Style Journal**. Pengunjung bisa menggeser sampul di ponsel atau menggunakan tombol panah untuk memilih satu dari tiga cerita:
 
-- /studio: kelola produk. Harga dan diskon nominal dalam USD. Isi slug, nama, harga dan stok. Stok Sanity adalah jumlah awal ditambah pengadaan berikutnya. Jangan mengurangi stok Sanity lagi ketika barang terjual: toko mengurangi semua pesanan selain cancelled secara lokal.
-- /shop: cari nama/kategori, filter jenis, urutkan harga. /favorite dan /cart disimpan per browser. Tambahkan produk kembali bila harga berubah.
-- /checkout: nominal uji pengiriman $5, gratis mulai $200, diatur di src/lib/commerce.ts. Konfirmasi tarif dan area layanan sebelum membuka toko. Hanya COD, tanpa gateway pembayaran atau API kurir.
-- /orders: riwayat akun dan pesanan tamu pada browser yang sama. Cookie tamu berlaku satu tahun; hindari perangkat bersama. Admin melihat semua pesanan dan mengubah pending → confirmed → shipped → delivered. Pembatalan sebelum dikirim mengembalikan stok. Konfirmasi pelanggan dan penagihan COD dilakukan manual.
-- Data alamat dan pesanan tersimpan di .data/orders.sqlite, bukan Sanity. Gunakan satu server Node dengan volume persisten, batasi akses file, dan cadangkan secara aman. Jangan gunakan filesystem sementara/serverless. Sebelum publikasi, tetapkan kebijakan privasi, retensi, perlindungan spam checkout dan pantau pesanan pending.
+- **The Art of Form** membahas bagaimana garis bahu, panjang lengan, dan warna lapisan dalam memengaruhi siluet mantel.
+- **Inside the Fold** mengajak pembaca mengamati bagaimana lipatan pada kemeja memberi ruang gerak, lalu mencoba tekniknya dengan selembar kain.
+- **A Touch of Gold** membahas cara memilih perhiasan berdasarkan bentuk kerah dan pencahayaan.
+
+Setiap artikel mengarah ke koleksi terkait. Dari sampul, pengunjung juga bisa langsung menekan lingkaran **Shop the Collections** untuk menjelajahi koleksi Women, Men, dan Accessories.
+
+### Build a Look
+
+Di ruang padu padan, pengunjung bisa memilih pakaian, sepatu, dan aksesori dari katalog yang tersedia. Misalnya, pertahankan kemeja favorit, ganti sepatunya, lalu lihat perubahan total harga. Tombol **Shuffle look** menyusun kombinasi baru sekaligus.
+
+Setiap barang bisa dibuka lewat **Quick View** untuk memperbesar foto, membaca deskripsi, menyimpan ke favorit, atau menambahkannya ke keranjang tanpa meninggalkan kombinasi yang sedang dicoba.
+
+### Saat sudah tahu apa yang dicari
+
+Panel pencarian menampilkan produk dan artikel saat pengunjung mengetik. Coba ketik `shirt` untuk melihat foto dan harga kemeja, atau `fold` untuk menemukan artikel tentang lipatan kain. Gunakan tombol ↑ dan ↓ untuk berpindah hasil, Enter untuk membuka pilihan, dan Esc untuk menutup panel.
+
+Di katalog, produk bisa disaring berdasarkan jenis dan diurutkan menurut harga. Pengunjung dapat memesan sebagai tamu atau masuk dengan akun untuk mengakses riwayat pesanan dari perangkat lain.
+
+## Cara kerja Fashila
+
+| Bagian | Teknologi dan fungsi |
+| --- | --- |
+| Antarmuka | Next.js App Router, React, TypeScript, dan Tailwind CSS |
+| Tipografi dan gerak | Cormorant Garamond dan DM Sans, dengan animasi GSAP dan ScrollTrigger yang mengikuti preferensi pengurangan gerak |
+| Konten | Sanity Studio untuk produk dan [modul jurnal](./src/constants/journal.ts) untuk artikel |
+| Akun dan belanja | Clerk untuk akun, Zustand untuk keranjang dan favorit yang tersimpan di browser |
+| Pesanan | Server Actions memeriksa ulang harga dan stok sebelum menyimpan pesanan di SQLite |
+
+**Status:** alur belanja mendukung pembayaran di tempat (COD). Konfirmasi pelanggan dan penagihan masih manual. Belum ada integrasi pembayaran online atau API kurir.
+
+## Menjalankan secara lokal
+
+Gunakan **Node.js 24+** dengan SQLite bawaan. Proyek telah diuji dengan Node.js 26.15. Jika memakai NVM, periksa versi Node di terminal yang menjalankan server.
+
+### 1. Instal dependensi
+
+```sh
+node -v
+npm ci --legacy-peer-deps
+```
+
+Opsi `--legacy-peer-deps` digunakan karena versi React dan Clerk saat ini memiliki konflik dependensi.
+
+### 2. Siapkan konfigurasi
+
+Buat `.env.local` di direktori utama proyek. Isi dengan konfigurasi Sanity dan Clerk milik Anda:
+
+```dotenv
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+FASHILA_ADMIN_ID=
+```
+
+Gunakan dataset Sanity yang dapat dibaca publik untuk katalog. Isi `FASHILA_ADMIN_ID` dengan **ID pengguna Clerk**, bukan email, jika ingin mengelola seluruh pesanan. Tanpa ID ini, tidak ada akun yang mendapat akses admin pesanan. Jangan masukkan kunci rahasia ke Git.
+
+### 3. Jalankan aplikasi
+
+```sh
+npm run dev
+```
+
+Buka [beranda](http://localhost:3000), [katalog](http://localhost:3000/shop), atau [Sanity Studio](http://localhost:3000/studio). Jalankan ulang server setelah mengubah konfigurasi.
+
+### 4. Pengujian dan build
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm test` | Menguji harga, ongkir, stok, pemisahan pesanan antar pengguna, duplikasi, dan pembatalan pada database sementara |
+| `npm run lint` | Memeriksa kode dengan ESLint |
+| `npm run build` | Membuat build produksi |
+| `npm start` | Menjalankan hasil build |
+
+## Catatan untuk pengelola butik
+
+- **Produk dan stok:** di `/studio`, isi nama, slug, harga, dan stok. Harga dan diskon nominal menggunakan USD. Stok di Sanity adalah jumlah awal ditambah pengadaan berikutnya. Aplikasi sudah mengurangi jumlah barang dalam pesanan yang tidak dibatalkan. Jangan kurangi stok Sanity lagi saat barang terjual.
+- **Harga dan pengiriman:** jika harga berubah, hapus produk dari keranjang lalu tambahkan kembali. [Aturan ongkir](./src/lib/commerce.ts) saat ini memakai tarif uji $5, gratis untuk subtotal mulai $200. Konfirmasikan tarif dan area layanan sebelum membuka toko.
+- **Pesanan:** di `/orders`, admin dapat memperbarui status dari `pending` → `confirmed` → `shipped` → `delivered`. Pembatalan sebelum pengiriman mengembalikan stok. Pesanan tamu terhubung ke cookie browser selama satu tahun. Hindari perangkat bersama.
+- **Penyimpanan:** alamat dan pesanan tersimpan di `.data/orders.sqlite`, bukan di Sanity. Gunakan satu server Node dengan penyimpanan persisten. Hindari filesystem sementara pada layanan serverless. Batasi akses file dan cadangkan database secara aman.
+- **Sebelum publikasi:** aktifkan HTTPS, gunakan kunci produksi Clerk, tetapkan kebijakan privasi dan retensi data, tambahkan perlindungan spam checkout, serta pantau pesanan yang menunggu konfirmasi.
