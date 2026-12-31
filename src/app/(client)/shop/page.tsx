@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { findPieces } from "@/lib/search";
 import { available } from "@/lib/orders";
 import { client } from "@/sanity/lib/client";
@@ -8,6 +9,7 @@ export default async function Shop({
   searchParams,
 }: {
   searchParams: Promise<{
+    page?: string;
     q?: string;
     collection?: string;
     type?: string;
@@ -17,6 +19,7 @@ export default async function Shop({
 }) {
   const {
     collection = "",
+    page = "1",
     q = "",
     type = "",
     deal = "",
@@ -34,6 +37,11 @@ export default async function Shop({
   );
   const products = findPieces(catalog, String(q));
   if (sort === "price") products.sort((a, b) => cents(a) - cents(b));
+  const pages = Math.max(1, Math.ceil(products.length / 24));
+  const current = Math.min(pages, Math.max(1, parseInt(page, 10) || 1));
+  const href = (n: number) =>
+    "/shop?" +
+    new URLSearchParams({ collection, q, type, deal, sort, page: String(n) });
   return (
     <section className="catalog max-w-screen-xl mx-auto p-6">
       <h1 className="font-bold text-3xl">
@@ -72,11 +80,25 @@ export default async function Shop({
         <button className="bg-dark-green text-white">Search</button>
       </form>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {(await available(products)).map((p) => (
+        {(
+          await available(products.slice((current - 1) * 24, current * 24))
+        ).map((p) => (
           <ProductCard key={p._id} product={p} />
         ))}
         {!products.length && <p>No matching products.</p>}
       </div>
+      {pages > 1 && (
+        <nav
+          aria-label="Catalog pages"
+          className="flex justify-center gap-5 py-10"
+        >
+          {current > 1 && <Link href={href(current - 1)}>← Previous</Link>}
+          <span>
+            {current} / {pages}
+          </span>
+          {current < pages && <Link href={href(current + 1)}>Next →</Link>}
+        </nav>
+      )}
     </section>
   );
 }

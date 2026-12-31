@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 import type { Product } from "@sanity-types";
 
 export interface CartItem extends Product {
+  selection?: Pick<Product, "name"> & { color?: string; size?: string };
   quantity: number;
 }
 
@@ -10,7 +11,7 @@ interface CartState {
   cart: CartItem[];
   favorites: Product[];
   toggle: (p: Product) => void;
-  addToCart: (product: Product) => void;
+  addToCart: (product: Product, selection?: CartItem["selection"]) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -29,7 +30,7 @@ export const useCartStore = create<CartState>()(
             ? s.favorites.filter((x) => x._id !== p._id)
             : [...s.favorites, p],
         })),
-      addToCart: (product) => {
+      addToCart: (product, selection) => {
         const { cart } = get();
         const existingItem = cart.find((item) => item._id === product._id);
         if ((existingItem?.quantity ?? 0) >= (product.stock ?? 0)) return;
@@ -37,12 +38,12 @@ export const useCartStore = create<CartState>()(
           set({
             cart: cart.map((item) =>
               item._id === product._id
-                ? { ...item, quantity: item.quantity + 1 }
+                ? { ...product, selection, quantity: item.quantity + 1 }
                 : item,
             ),
           });
         } else {
-          set({ cart: [...cart, { ...product, quantity: 1 }] });
+          set({ cart: [...cart, { ...product, selection, quantity: 1 }] });
         }
       },
       removeFromCart: (productId) => {

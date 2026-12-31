@@ -11,8 +11,12 @@ export const getBoutique = cache(async (): Promise<Boutique> => {
  "featured":featured[]._ref,collections[]{_key,name,label,"photo":image.asset->url},
  stories[]{_key,title,accent,category,slug,alt,collection,intro,cover,sections[]{_key,title,body},"photo":image.asset->url}}`,
       {},
-      { cache: "no-store" },
-    );
+      { next: { revalidate: 300 } },
+    )
+    .catch((error) => {
+      console.error("Boutique unavailable", error);
+      return null;
+    });
   if (!doc) return fallback;
   return {
     ...fallback,

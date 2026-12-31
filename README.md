@@ -109,3 +109,11 @@ Buka [beranda](http://localhost:3000), [katalog](http://localhost:3000/shop), at
 - **Pesanan:** di `/orders`, admin dapat memperbarui status dari `pending` → `confirmed` → `shipped` → `delivered`. Pembatalan sebelum pengiriman mengembalikan stok. Pesanan tamu terhubung ke cookie browser selama satu tahun. Hindari perangkat bersama.
 - **Penyimpanan:** gunakan PostgreSQL dengan DATABASE_URL di server. Tanpa URL, SQLite lokal di .data/orders.sqlite memerlukan disk persisten dan satu instance. Jangan simpan alamat pelanggan di dataset Sanity publik.
 - **Sebelum publikasi:** aktifkan HTTPS, gunakan kunci produksi Clerk, tetapkan kebijakan privasi dan retensi data, tambahkan perlindungan spam checkout, serta pantau pesanan yang menunggu konfirmasi.
+
+## Menyiapkan katalog dan layanan pelanggan
+
+Di Studio → Products, isi **Design details**, **Cut & silhouette**, **Materials & care**, **Size & fit** (ukuran cm), dan hingga empat referensi **Complete the look**. Panduan mengukur bukan ukuran aktual. Jika spesifikasi belum diisi, halaman menandai data yang belum tersedia dan menampilkan petunjuk sesuai jenis produk. Riwayat produk terakhir disimpan di browser.
+
+- Tanpa **Stock by color and size**, produk memakai Stock lama. Dengan varian, setiap baris warna dan ukuran menjadi SKU dengan harga produk induk. Kunci baris Sanity merupakan identitas permanen; jangan gunakan ulang baris untuk SKU berbeda.
+- Saat beralih ke varian, masukkan stok awal yang sudah memperhitungkan pesanan lama tanpa varian. Rekonsiliasi pembatalan pesanan lama secara manual. Pesanan baru selain yang dibatalkan dikurangi otomatis dari stok awal SKU. Jangan kurangi stok dua kali. Setel stok SKU yang dihentikan ke nol, jangan hapus semua baris.
+- Isi FASHILA_RETURNS_POLICY dengan ketentuan resmi dan FASHILA_SUPPORT_EMAIL dengan alamat layanan di konfigurasi server, lalu restart. Periksa /help sebelum peluncuran. Pembayaran masih COD dalam USD.

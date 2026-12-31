@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { client } from "@/sanity/lib/client";
 import { reserve, changeStatus } from "@/lib/orders";
-import { cents, shipping, type Line } from "@/lib/commerce";
+import { saleItems, cents, shipping, type Line } from "@/lib/commerce";
 import type { Product } from "@sanity-types";
 export async function placeOrder(
   id: string,
@@ -53,10 +53,11 @@ export async function placeOrder(
     .withConfig({ useCdn: false })
     .fetch<
       Product[]
-    >('*[_type=="product" && _id in $ids]{_id,name,price,discount,stock}', { ids: items.map((i) => i.id) }, { cache: "no-store" });
+    >('*[_type=="product" && _id in $ids]{_id,name,price,discount,stock,options}', { ids: items.map((i) => i.id.split(":")[0]) }, { cache: "no-store" });
+  const inventory = products.flatMap(saleItems);
   const lines: Line[] = [];
   for (const i of items) {
-    const p = products.find((p) => p._id === i.id);
+    const p = inventory.find((p) => p._id === i.id);
     if (
       !p ||
       !p.name ||
@@ -84,7 +85,7 @@ export async function placeOrder(
       created: new Date().toISOString(),
       method: "Cash on delivery",
     },
-    new Map(products.map((p) => [p._id, p.stock ?? 0])),
+    new Map(inventory.map((p) => [p._id, p.stock ?? 0])),
   );
   revalidatePath("/orders");
   return error;

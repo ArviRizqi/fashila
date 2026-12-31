@@ -26,3 +26,14 @@ export const nextStatus: Record<string, string[]> = {
   delivered: [],
   cancelled: [],
 };
+
+export function saleItems(p: Product): Product[] {
+  if (!p.options?.length) return [p];
+  return p.options.map((v) => ({
+    ...p,
+    _id: p._id + ":" + v._key,
+    name: p.name ? p.name + " · " + v.color + " / " + v.size : undefined,
+    stock: v.stock,
+    options: undefined,
+  }));
+}

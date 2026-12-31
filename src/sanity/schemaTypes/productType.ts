@@ -8,6 +8,74 @@ export const productType = defineType({
   icon: TrolleyIcon,
   fields: [
     defineField({
+      name: "design",
+      title: "Design details",
+      type: "text",
+      rows: 3,
+    }),
+    defineField({ name: "cutting", title: "Cut & silhouette", type: "string" }),
+    defineField({
+      name: "materials",
+      title: "Materials & care",
+      type: "text",
+      rows: 3,
+    }),
+    defineField({
+      name: "fitGuide",
+      title: "Size & fit — measurements in cm",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "styling",
+      title: "Complete the look",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "product" }] }],
+      validation: (r) => r.unique().max(4),
+    }),
+    defineField({
+      name: "options",
+      title: "Stock by color and size",
+      type: "array",
+      description:
+        "Replaces product stock. Enter opening quantities net of previous non-variant orders. Keep each row for the same SKU; set discontinued rows to zero.",
+      of: [
+        {
+          type: "object",
+          name: "choice",
+          fields: [
+            defineField({
+              name: "color",
+              type: "string",
+              validation: (r) => r.required().regex(/^\S(.*\S)?$/),
+            }),
+            defineField({
+              name: "size",
+              type: "string",
+              validation: (r) => r.required().regex(/^\S(.*\S)?$/),
+            }),
+            defineField({
+              name: "stock",
+              type: "number",
+              validation: (r) => r.required().integer().min(0),
+            }),
+          ],
+          preview: { select: { title: "color", subtitle: "size" } },
+        },
+      ],
+      validation: (r) =>
+        r.custom((rows) => {
+          const pairs =
+            rows?.map((row) => {
+              const v = row as { color?: string; size?: string };
+              return JSON.stringify([v.color, v.size]).toLowerCase();
+            }) ?? [];
+          return (
+            new Set(pairs).size === pairs.length || "Duplicate color and size"
+          );
+        }),
+    }),
+    defineField({
       name: "name",
       title: "Product Name",
       type: "string",

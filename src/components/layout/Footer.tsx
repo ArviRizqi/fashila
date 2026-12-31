@@ -10,6 +10,7 @@ export default function Footer({ site }: { site: Boutique }) {
         <Link href="/shop">Shop all</Link>
         <Link href="/favorite">Favorites</Link>
         <Link href="/cart">Shopping bag</Link>
+        <Link href="/help">Shopping Guide</Link>
         <Link href="/orders">Orders</Link>
       </div>
       <p>{site.footer}</p>

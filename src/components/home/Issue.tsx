@@ -47,27 +47,25 @@ export default function Issue({
           ease: "none",
           scrollTrigger: { ...cover },
         });
-        for (const el of select(".styling, #edit, .journalRow")) {
-          gsap.from(el, {
-            y: 18,
-            opacity: 0.45,
-            duration: 1.05,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 96%", once: true },
+        // Trigger each card separately so wrapped rows reveal as they enter view.
+        function reveal(selector: string, distance: number, stagger = 0) {
+          select(selector).forEach((el, index) => {
+            gsap.from(el, {
+              y: distance,
+              opacity: 0.35,
+              delay: index * stagger,
+              duration: 0.85,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: { trigger: el, start: "top 94%", once: true },
+            });
           });
         }
-        gsap.from(select(".panel"), {
-          y: 24,
-          opacity: 0.35,
-          stagger: 0.085,
-          duration: 1.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: select(".panels")[0],
-            start: "top 94%",
-            once: true,
-          },
-        });
+        reveal(".chapterTitle, .styling > div:first-child, .journal > h2", 14);
+        reveal(".panel", 24, 0.08);
+        reveal(".styling > div:not(:first-child)", 20, 0.08);
+        reveal("#edit .piece", 20, 0.07);
+        reveal(".journalRow", 16, 0.05);
       },
       root,
     );
@@ -105,9 +103,19 @@ export default function Issue({
               {story.title}
               <em>{story.accent}</em>
             </h1>
-            <Link className="inklink" href={"/journal/" + story.slug}>
-              Read the story <ArrowUpRight size={17} />
-            </Link>
+            <div className="storyActions">
+              <Link
+                className="shopStory"
+                href={
+                  "/shop?collection=" + encodeURIComponent(story.collection)
+                }
+              >
+                Shop collection
+              </Link>
+              <Link className="inklink" href={"/journal/" + story.slug}>
+                Read the story <ArrowUpRight size={17} />
+              </Link>
+            </div>
           </div>
         </div>
         <div className="pagination">

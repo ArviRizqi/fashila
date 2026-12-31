@@ -1,7 +1,8 @@
 import "server-only";
 import postgres from "postgres";
 import * as local from "./sqlite";
-import { type Order, nextStatus } from "./commerce";
+import type { Product } from "@sanity-types";
+import { type Order, nextStatus, saleItems } from "./commerce";
 const url = process.env.DATABASE_URL;
 const globalDB = globalThis as typeof globalThis & { fashilaDB?: postgres.Sql };
 const db = url
@@ -19,7 +20,7 @@ export async function history(owner: string | null): Promise<Order[]> {
   >`SELECT body FROM fashila_orders ${owner === null ? db`` : db`WHERE owner=${owner}`} ORDER BY created DESC`;
   return rows.map((r) => r.body);
 }
-export async function available<T extends { _id: string; stock?: number }>(
+async function stockLevels<T extends { _id: string; stock?: number }>(
   products: T[],
 ): Promise<T[]> {
   if (!db) return local.available(products);
@@ -63,4 +64,32 @@ export async function changeStatus(id: string, from: string, to: string) {
   if (!Object.hasOwn(nextStatus, from) || !nextStatus[from].includes(to))
     throw Error("Invalid transition");
   await db`UPDATE fashila_orders SET body=jsonb_set(body,'{status}',to_jsonb(${to}::text)) WHERE id=${id} AND body->>'status'=${from}`;
+}
+
+export async function available<T extends Product>(
+  products: T[],
+): Promise<T[]> {
+  const items = products.flatMap(saleItems);
+  let levels: Product[];
+  try {
+    levels = await stockLevels(items);
+  } catch (error) {
+    console.error("Stock lookup failed", error);
+    levels = [];
+  }
+  const stock = new Map(levels.map((x) => [x._id, x.stock]));
+  return products.map((p) => {
+    if (!p.options?.length) return { ...p, stock: stock.get(p._id) };
+    const options = p.options.map((v) => ({
+      ...v,
+      stock: stock.get(p._id + ":" + v._key),
+    }));
+    return {
+      ...p,
+      options,
+      stock: levels.length
+        ? options.reduce((n, v) => n + (v.stock ?? 0), 0)
+        : undefined,
+    };
+  });
 }

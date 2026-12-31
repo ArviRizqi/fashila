@@ -1,3 +1,8 @@
+import Specifications from "@/components/catalog/Specifications";
+import Recent from "@/components/catalog/Recent";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ProductCard from "@/components/catalog/ProductCard";
 import { available } from "@/lib/orders";
 import React from "react";
 import { client } from "@/sanity/lib/client";
@@ -17,75 +22,76 @@ export default async function ProductDetailsPage({
 
   const query = `*[_type == "product" && slug.current == $slug][0] {
     ...,
-    "categories": categories[]->title
+    "related": styling[]->
   }`;
 
-  const raw = await client.fetch<Product>(query, { slug });
-  const product = raw && (await available([raw]))[0];
-
-  if (!product) {
-    return (
-      <Container>
-        <div className="py-20 text-center">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Product Not Found
-          </h1>
-        </div>
-      </Container>
+  const raw = await client
+    .withConfig({ useCdn: false })
+    .fetch<Product & { related?: Product[] }>(
+      query,
+      {
+        slug,
+      },
+      { cache: "no-store" },
     );
-  }
-
+  if (!raw) notFound();
+  const { related, ...base } = raw;
+  const [product, ...looks] = await available<Product>([
+    base,
+    ...(related ?? []).filter((p) => p?.slug?.current && p._id !== base._id),
+  ]);
   const price = cents(product);
 
   return (
     <Container>
-      <div className="px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-10">
-        <Gallery product={product} />
-        <div className="flex flex-col self-center">
-          <h1 className="text-3xl font-bold text-gray-900">{product.name}</h1>
-
-          <div className="mt-4 flex items-center gap-4">
-            <span className="text-2xl font-bold text-gray-900">
-              {price > 0 ? money(price) : "Unavailable"}
-            </span>
-            {!!product.discount && (
-              <span className="text-lg text-gray-500 line-through">
-                ${product.price}
-              </span>
-            )}
-            {product.status && (
-              <span className="bg-stone-100 text-stone-700 text-xs font-semibold px-2.5 py-0.5 rounded uppercase">
-                {product.status}
-              </span>
-            )}
-          </div>
-
-          <div className="mt-6">
-            <h3 className="text-sm font-medium text-gray-900">Description</h3>
-            <div className="mt-2 text-gray-600 prose prose-sm">
-              {product.description ? (
-                <p>{product.description}</p>
-              ) : (
-                <p>No description provided.</p>
+      <section className="detail">
+        <Link href="/shop" className="text-sm">
+          ← Back to shop
+        </Link>
+        <div className="detailGrid">
+          <Gallery product={product} />
+          <div>
+            <p className="eyebrow">
+              Fashila / {product.status || "Collection"}
+            </p>
+            <h1>{product.name}</h1>
+            <p className="text-xl">
+              {price > 0 ? money(price) : "Unavailable"}{" "}
+              {price > 0 && !!product.discount && (
+                <del className="text-sm opacity-60">
+                  {money(cents({ ...product, discount: 0 }))}
+                </del>
               )}
-            </div>
-          </div>
+            </p>
+            <Specifications product={product} />
+            <Buy key={slug} product={product} />
+            <p className="my-5 text-sm">
+              Cash on delivery · Free shipping from $200
+            </p>
 
-          <div className="mt-6 border-t border-gray-200 pt-6">
-            <Buy product={product} />
-          </div>
-
-          <div className="mt-4 text-sm text-gray-500">
-            {(product.stock ?? 0) > 0 ? (
-              <span className="text-green-600 font-medium">
-                {product.stock} in stock
-              </span>
-            ) : (
-              <span className="text-red-600 font-medium">Out of stock</span>
-            )}
+            <details>
+              <summary>Delivery & returns</summary>
+              <p>
+                Shipping is $5 for orders below $200.{" "}
+                <Link className="underline" href="/help">
+                  Check delivery and return terms →
+                </Link>
+              </p>
+            </details>
           </div>
         </div>
-      </div>
+        {looks.length > 0 && (
+          <>
+            <h2>Complete the look</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+              {looks.map((p) => (
+                <ProductCard key={p._id} product={p} />
+              ))}
+            </div>
+          </>
+        )}
+        <Recent product={product} />
+      </section>
     </Container>
   );
 }

@@ -37,6 +37,39 @@ process.chdir(tmp);
 assert.equal(commerce.cents({ price: 150, discount: 10 }), 14000);
 assert.equal(commerce.shipping(19999), 500);
 assert.equal(commerce.shipping(20000), 0);
+const shirt = {
+  _id: "top",
+  name: "Top",
+  stock: 20,
+  options: [
+    { _key: "s", color: "Red", size: "S", stock: 1 },
+    { _key: "m", color: "Red", size: "M", stock: 2 },
+  ],
+};
+const units = commerce.saleItems(shirt);
+assert.deepEqual(
+  units.map((x) => x._id),
+  ["top:s", "top:m"],
+);
+assert.equal(units[0].name, "Top · Red / S");
+assert.equal(commerce.saleItems({ _id: "legacy" })[0]._id, "legacy");
+const limits = new Map(units.map((x) => [x._id, x.stock]));
+const variantOrder = {
+  id: "choice",
+  owner: "variant",
+  status: "pending",
+  lines: [{ id: "top:s", qty: 1, name: "S" }],
+};
+assert.equal(reserve(variantOrder, limits), null);
+assert.deepEqual(
+  available(units).map((x) => x.stock),
+  [0, 2],
+);
+changeStatus("choice", "pending", "cancelled");
+assert.deepEqual(
+  available(units).map((x) => x.stock),
+  [1, 2],
+);
 const stock = new Map([["shirt", 2]]);
 const order = {
   id: "one",
